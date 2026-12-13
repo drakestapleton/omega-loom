@@ -1,0 +1,17 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec: M3 Outcome 1 (COMPATIBLE_COMPOSITION_EXISTS -> SUPPORTED)
+claim_id	M3_OUTCOME1_COMPATIBLE_COMPOSITION_EXISTS
+dataset_path	receipts/M3_DECISION_CERTIFICATES.tsv
+expected_dataset_sha256	8bba88bf09e5461fc6c2a7e3c7ee236913e1096065bd14e716c27d65ec3f1ea1
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	SUPPORTED
+point_est	0.250000
+interval_lo	0.250000
+interval_hi	0.250001
+threshold	0.000000
+conditional	CONDITIONAL
+critique_registry_path	NONE

@@ -1,0 +1,17 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec: M3 Outcome 2 (NO_COMPATIBLE_COMPOSITION_INFEASIBLE -> CONTRADICTED)
+claim_id	M3_OUTCOME2_NO_COMPATIBLE_COMPOSITION_INFEASIBLE
+dataset_path	receipts/M3_FARKAS_AND_WITNESSES.tsv
+expected_dataset_sha256	be533018623c99ad89869ad7527e39095a73ced85658ca185b7b3e1e95d8ea97
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	CONTRADICTED
+point_est	-0.400837
+interval_lo	-0.400838
+interval_hi	-0.400836
+threshold	0.000000
+conditional	CONDITIONAL
+critique_registry_path	NONE

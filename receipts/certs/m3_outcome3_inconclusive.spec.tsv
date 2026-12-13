@@ -1,0 +1,17 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec: M3 Outcome 3 (INCONCLUSIVE_ADDITIONAL_EVIDENCE_REQUIRED -> INCONCLUSIVE)
+claim_id	M3_OUTCOME3_INCONCLUSIVE_EVIDENCE_REQUIRED
+dataset_path	receipts/M3_DECISION_CERTIFICATES.tsv
+expected_dataset_sha256	8bba88bf09e5461fc6c2a7e3c7ee236913e1096065bd14e716c27d65ec3f1ea1
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	INCONCLUSIVE
+point_est	0.000093
+interval_lo	-0.000046
+interval_hi	0.000199
+threshold	0.000000
+conditional	CONDITIONAL
+critique_registry_path	NONE

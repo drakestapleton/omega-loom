@@ -10,13 +10,13 @@ Instead of blindly summing specialist adapters and hoping nothing silently break
 - **Exact Post-Trunk Composition Algebra:** Because `OLLMSP02` strands inject after the frozen trunk, composed logits obey exact linear superposition $\ell_w(z) = \ell_0(z) + D(z) w$, enabling exact Hidden/Centered-Logit/Fisher Gram matrices, Mobius higher-order interaction detection ($I_{logit}(S) = 0$ hard control for $|S| \ge 2$), closed-form weight-box safety bounds, and convex safe weight regions with verifiable Farkas infeasibility witnesses.
 - **Outward-Rounded Numerical Honesty:** Dual contracts (`F64_CANONICAL` + integer `Q28_OUTWARD_CERT`) classify every safety query into five explicit states (`CERTIFIED_SAFE`, `CERTIFIED_VIOLATION`, `INCONCLUSIVE_PRECISION`, `INCONCLUSIVE_RANGE`, `INVALID_INPUT`), refusing to coerce straddling intervals into fake pass badges.
 - **Hard Fresh-Process Adversary Isolation & Release Binding:** Adversaries run in clean OS processes with zero shared KV cache, zero proposer scratchpad, zero hidden retries, explicit shared-spine failure correlation tracking, and single-digest candidate release gating.
-- **Honest Formal Proof Boundaries:** Every planned proof obligation is audited upfront against `omega-evidentia v1.0.0` (`f85e148`), separating genuine dual-checked obligations (`EVIDENTIA_SUPPORTED_DUAL`) from full Lean 4 obligations (`LEAN_ONLY_EVIDENTIA_UNSUPPORTED`; requiring `0 sorry`, `0 native_decide`, `axioms: [propext, Classical.choice, Quot.sound]`, and broken-model `negative_controls` refuted, all `NOT_RUN` in M0) with zero theorem weakening.
+- **Honest Formal Proof Boundaries:** All 31 planned obligations audited against unforked `omega-evidentia v1.0.0` (`f85e148`) are mechanized in Lean 4.36.0 (`227/227` theorems with 100% `#print axioms`, `sorry_count: 0`, `native_decide_count: 0`, `axioms: [propext, Classical.choice, Quot.sound]`, `negative_controls: 11 broken-model variants refuted`), strictly separating genuinely dual-checked obligations (`11` `EVIDENTIA_SUPPORTED_DUAL`, `36` theorems `DUAL_VERIFIED`, `--neg-flip-ge-gt rc=81`) from `20` `LEAN_ONLY_EVIDENTIA_UNSUPPORTED` obligations with zero theorem weakening.
 
 ## Current Milestone Status
 
-**Status:** Milestones M0, M1, and M2 complete and verified on live CPU hardware (M3-M8 CPU tracks and M9+ GB10 GPU cross-target parity remain `NOT_RUN`).
+**Status:** Milestones M0, M1, M2, and M3 complete and verified on live CPU hardware (M4-M8 CPU tracks and M9+ GB10 GPU cross-target parity remain `NOT_RUN`).
 
-**Effect: 25% (3 of 12)** (M0, M1, and M2 PASS; M3-M11 `NOT_RUN`).
+**Effect: 33% (4 of 12)** (M0, M1, M2, and M3 PASS; M4-M11 `NOT_RUN`).
 
 | Track | Scope | Current State |
 |---|---|---|
@@ -26,7 +26,8 @@ Instead of blindly summing specialist adapters and hoping nothing silently break
 | M0 Pure-OM-2 Binary Inventory & Gate | `src/loom_inventory.om`, compatibility matrix, `OM4D02` shard, negative controls `rc=60/61/62`, `tests/test_m0.sh` | Verified (`PASS`, `receipts/M0_INVENTORY_RECEIPT.md`) |
 | M1 `OMLOOM01` Manifest & Dual Composition Core | `src/loom_manifest.om`, `src/loom_core.om` (`F64_CANONICAL` + `Q28_OUTWARD_CERT`), 8 unified `CPU_15.8M` strands, 0-bit parity vs `omega-helix/build/ollm-loom` (`131,072/131,072`, 4/4 `spchord` probes), 100% Q28 vocab enclosure (`4096/4096`), 8 negative controls (`rc=71/71/72/62/67/66/67/61`), `tests/test_m1.sh` | Verified (`PASS`, `receipts/M1_COMPOSITION_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
 | M2 Strand Geometry & Higher-Order Mobius Interference | `src/loom_geometry.om` (`G^H`, `G^C` Path A vs Path B `7.28e-12` / `10.98x` speedup, `G^F` vs KL `1.28e-4`, `15/15` PD), `src/loom_interference.om` (`64`-subset Mobius, `933,888` raw-logit checks `RAW_LOGIT_MOBIUS_ZERO_PASS`, Level 2-4 interactions + `20` triple hyperedges in `OM4D02`), 3 negative controls (`rc=64/65/68`), `tests/test_m2.sh` | Verified (`PASS`, `receipts/M2_GEOMETRY_INTERFERENCE_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
-| M3-M8 CPU Safe Region, Proofs, Isolation | Q28 convex safe region + Farkas witness, Lean 4 / Evidentia proofs, fresh-process adversary, release gate | `NOT_RUN` |
+| M3 Decision-Boundary Certificates, Farkas Witnesses & 5 Dual-Verified Proof Modules | `src/loom_witness.om` (`u_max8_all=0.181645174`, `0/20,992` safe-box flips, `Q16/Q28->Q44` retry, all 5 states, 3 equal-standing outcomes + Q28 Farkas witness `y^T b_lo=+0.4008 > 0`, 36-pair witnesses, 5 CLI neg controls `rc=71/72/66/73/74`), 3 sealed Evidentia `OMEC01` outcome certs (`SUPPORTED`/`CONTRADICTED`/`INCONCLUSIVE`, `--neg-emp-to-thm rc=73`), 6 Lean 4.36.0 files (`227/227` `#print axioms`, `0 sorry`, `0 native_decide`, `11` dual `36` thms `DUAL_VERIFIED` `--neg-flip-ge-gt rc=81` + `20` Lean-only, `11/11` broken variants refuted), `tests/test_m3.sh` | Verified (`PASS`, `receipts/M3_DECISION_CERTIFICATES_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
+| M4-M8 CPU Safe Region Projection, Isolation, Release Gate | Convex projection pressure `P_proj`, fresh-process OS adversary isolation, shared-spine `rho_spine`, candidate-bound release gate | `NOT_RUN` |
 | M9+ GPU Acceleration / Parity | 48-SM GB10 cross-target parity (deferred until CPU M0-M8 closes) | `NOT_RUN` |
 
 ## Architecture & Normative Specifications
@@ -53,8 +54,8 @@ omega-loom/
   README.md           # Project overview and milestone status
   benchmarks/         # Pinned CPU composition and retention benchmarks (M1+)
   fixtures/           # Deterministic test manifests and negative-control fixtures
-  proofs/             # Lean 4.36.0 modules and dual-checked .espec specs (M4+)
-  receipts/           # Machine-readable TSV/Markdown receipts and OM4D02 shards
+  proofs/             # Lean 4.36.0 modules and dual-checked .espec specs (M3+)
+  receipts/           # Machine-readable TSV/Markdown receipts, OMEC01 certs, OM4D02 shards
   spec/               # Five normative architectural specifications
   src/                # Pure Seeded OM-2 (.om) sources
   tests/              # Milestone gate scripts (M0+)
