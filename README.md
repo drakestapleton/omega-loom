@@ -1,0 +1,63 @@
+# omega-loom
+
+`omega-loom` is a Pure Seeded Omega (OM-2) composition, compatibility, numerical safety certification, and isolated adversarial verification engine for frozen `OLLMCK` transformer spines and Merkle-signed `OLLMSP02` razor strands.
+
+## What This Unlocks
+
+Instead of blindly summing specialist adapters and hoping nothing silently breaks, `omega-loom` turns multi-strand model composition into an auditable, fail-closed engineering discipline:
+
+- **Exact Spine-Bound Compatibility:** Every checkpoint (`OLLMCK01`/`02`/`03`), tokenizer, and `OLLMSP02` strand is decoded and verified directly on disk (`base_h`, `L`, `D`, `f_exp`, `qbits`, Merkle FNV-64, FIPS SHA-256) so cross-spine mismatches and 1-bit tampers fail closed immediately.
+- **Exact Post-Trunk Composition Algebra:** Because `OLLMSP02` strands inject after the frozen trunk, composed logits obey exact linear superposition $\ell_w(z) = \ell_0(z) + D(z) w$, enabling exact Hidden/Centered-Logit/Fisher Gram matrices, Mobius higher-order interaction detection ($I_{logit}(S) = 0$ hard control for $|S| \ge 2$), closed-form weight-box safety bounds, and convex safe weight regions with verifiable Farkas infeasibility witnesses.
+- **Outward-Rounded Numerical Honesty:** Dual contracts (`F64_CANONICAL` + integer `Q28_OUTWARD_CERT`) classify every safety query into five explicit states (`CERTIFIED_SAFE`, `CERTIFIED_VIOLATION`, `INCONCLUSIVE_PRECISION`, `INCONCLUSIVE_RANGE`, `INVALID_INPUT`), refusing to coerce straddling intervals into fake pass badges.
+- **Hard Fresh-Process Adversary Isolation & Release Binding:** Adversaries run in clean OS processes with zero shared KV cache, zero proposer scratchpad, zero hidden retries, explicit shared-spine failure correlation tracking, and single-digest candidate release gating.
+- **Honest Formal Proof Boundaries:** Every planned proof obligation is audited upfront against `omega-evidentia v1.0.0` (`f85e148`), separating genuine dual-checked obligations (`EVIDENTIA_SUPPORTED_DUAL`) from full Lean 4 obligations (`LEAN_ONLY_EVIDENTIA_UNSUPPORTED`; requiring `0 sorry`, `0 native_decide`, `axioms: [propext, Classical.choice, Quot.sound]`, and broken-model `negative_controls` refuted, all `NOT_RUN` in M0) with zero theorem weakening.
+
+## Current Milestone Status
+
+**Status:** Milestone M0 in progress (repository bootstrap, foundational specs, and `omega-evidentia v1.0.0` audit authored; binary inventory auditor `src/loom_inventory.om` and M0 master gate `tests/test_m0.sh` pending completion).
+
+**Effect: 8% (1 of 12)** (M0 bootstrap and spec foundation; M0 full gate and M1-M11 `NOT_RUN`).
+
+| Track | Scope | Current State |
+|---|---|---|
+| M0 Repository Bootstrap & `PIN` | Repo layout, Apache-2.0+LLVM `LICENSE`/`NOTICE`, exact toolchain and sibling repo SHA-256s | Verified (`PIN`) |
+| M0 Foundational Specifications | 5 normative specs (`spec/*.md`) + `AGENTS.md` passing `receipt-lint-cli.js` | Verified (`spec/`) |
+| M0 `omega-evidentia v1.0.0` Audit | Live kernel `--selftest` + honest 31-obligation audit across 5 proof modules | Verified (`receipts/M0_EVIDENTIA_AUDIT.tsv`) |
+| M0 Pure-OM-2 Binary Inventory & Gate | `src/loom_inventory.om`, compatibility matrix, `OM4D02` shard, negative controls `rc=60/61/62`, `tests/test_m0.sh` | Pending (`loom-m0-inv`) |
+| M1-M8 CPU Composition, Proofs, Isolation | Manifest engine, Gram/Mobius analyzer, Q28 certifier, Lean 4 / Evidentia proofs, fresh-process adversary, release gate | `NOT_RUN` |
+| M9+ GPU Acceleration / Parity | 48-SM GB10 cross-target parity (deferred until CPU M0-M8 closes) | `NOT_RUN` |
+
+## Architecture & Normative Specifications
+
+| File | Contract Locked |
+|---|---|
+| `spec/OMLOOM01.md` | Immutable 10-field composition manifest, canonical `(sid, strand_sha256)` sorting, dual numerical contracts (`F64_CANONICAL` + `Q28_OUTWARD_CERT`), 4 receipt categories, 5 certificate states. |
+| `spec/composition.md` | Post-trunk residual algebra, Hidden/Centered-Logit/Fisher Gram matrices, Mobius higher-order interactions (`I_logit(S) = 0` control), 6-level localization ladder, closed-form weight-box bound, convex $\mathcal{W}_{safe}$ (polyhedron + amplitude cone), `FAIL_CLOSED_REJECT` default, opt-in `LOGGED_PROJECTION` + $P_{proj}$, Farkas infeasibility witness. |
+| `spec/compatibility.md` | 11-dimension spine-binding rules, physical vs looped-effective parameter reporting, portable logical capability tree (`capability.spec` -> `cpu/` + `gb10/`), 4-way retention metrics, rejected-strand experimental archive. |
+| `spec/independence.md` | 8 hard fresh-process adversary isolation invariants, separate shared-spine failure correlation $\rho_{spine}$, canonical candidate-bound release digest $h$ and 5-conjunct release gate law. |
+| `spec/epistemic-contract.md` | `OM4D02`-compatible shard schema, 6 epistemic states orthogonal to claim disposition, $\mathbb{Z}_4$ holonomy cycles as `INVESTIGATION_CANDIDATE`, hyperedges for $|S| \ge 3$, and 11 mandatory broken-variant negative controls. |
+| `receipts/M0_EVIDENTIA_AUDIT.tsv` | Independent capability audit of `omega-evidentia v1.0.0` (`f85e148`) across all 31 planned obligations in `LoomComposition`, `LoomIdentity`, `LoomIsolation`, `LoomInterference`, and `LoomWitness` (`11` `EVIDENTIA_SUPPORTED_DUAL`, `20` `LEAN_ONLY_EVIDENTIA_UNSUPPORTED`). |
+| `PIN` | Exact SHA-256 digests and git commits of `omc`, `omega-inspector`, `lean`, `omega-evidentia`, `omega-helix`, `omega-mind4d`, and `omega-droids`. |
+| `AGENTS.md` | Strict Pure Seeded OM-2 rules, CPU-first M0-M8 discipline, zero kernel forks, hardware safety boundaries. |
+
+## Repository Layout
+
+```text
+omega-loom/
+  AGENTS.md           # Engineering, safety, and Pure-OM-2 discipline
+  LICENSE             # Apache-2.0 WITH LLVM-exception
+  NOTICE              # Copyright and reserved trademark notice
+  PIN                 # Pinned compiler, verifier, and sibling repo hashes
+  README.md           # Project overview and milestone status
+  benchmarks/         # Pinned CPU composition and retention benchmarks (M1+)
+  fixtures/           # Deterministic test manifests and negative-control fixtures
+  proofs/             # Lean 4.36.0 modules and dual-checked .espec specs (M4+)
+  receipts/           # Machine-readable TSV/Markdown receipts and OM4D02 shards
+  spec/               # Five normative architectural specifications
+  src/                # Pure Seeded OM-2 (.om) sources
+  tests/              # Milestone gate scripts (M0+)
+```
+
+## Licensing
+
+Licensed under `Apache-2.0 WITH LLVM-exception`. See `LICENSE` and `NOTICE` for full terms and reserved marks.
