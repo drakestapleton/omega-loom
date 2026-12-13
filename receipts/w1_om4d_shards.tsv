@@ -1,0 +1,12 @@
+record_type	slug_or_src	kind_or_dst	rel_or_title	x_or_weight	y_or_gauge	z_evid	t_causal	epistemic_state	disposition	sha256_or_metric	provenance
+NODE	tool:loom_witness_num	repo	Pure OM-2 W1 Omega Witness Numbers W_6 and Sedenion Engine	100	-300	2	11	MEASURED	ACTIVE	PURE_OM2_ZERO_C_ZERO_PY	file:src/loom_witness_num.om|neg_ctrls:66,67,68
+NODE	spec:WITNESS_ARITHMETIC	note	Normative W_6 Exterior, Sedenion Witness, and Algebraic Contracts Spec	160	-200	2	11	MEASURED	ACTIVE	CONTRACTS_5_TYPES	file:spec/WITNESS_ARITHMETIC.md
+NODE	claim:w6_assoc_7077888	discovery	Exhaustive W_6 Associativity Over All 7,077,888 Elementary Triples	240	-150	2	11	MEASURED	ACTIVE	7077888/7077888_PASS	receipt:W1_WITNESS_ARITHMETIC.tsv|id=192/192|cons=36864/36864
+NODE	claim:w6_pow6_46656	discovery	Exact 6th-Power Algebraic vs 46,656-Word Enumeration Parity and 256B Pack	240	-50	2	11	MEASURED	ACTIVE	64/64_PARITY_360_360_45936	receipt:W1_WITNESS_ARITHMETIC.tsv|maxR=1800|pack32=256B
+NODE	claim:sedenion_zd_recovery	discovery	Sedenion Zero-Divisor Annihilation Localization and Non-Associativity	240	50	2	11	MEASURED	ACTIVE	e5=1_1_0|e12=1_1_0|nonassoc=1848	receipt:W1_WITNESS_ARITHMETIC.tsv|witness=e1_e2_e4
+NODE	claim:w1_neg_guards	receipt	Fail-Closed W1 Guards: pow7 Overflow (rc=66), Sedenion Reassoc (rc=67), Conservation (rc=68)	240	150	2	11	MEASURED	ACTIVE	NEG_CTRL_3/3_ZERO_MUT	receipt:W1_WITNESS_ARITHMETIC.tsv|pow7_ovf=22
+EDGE	tool:loom_witness_num	spec:WITNESS_ARITHMETIC	supports	1000	0	2	11	MEASURED	ACTIVE	EXACT_SPEC_PARITY	file:src/loom_witness_num.om
+EDGE	tool:loom_witness_num	claim:w6_assoc_7077888	supports	1000	0	2	11	MEASURED	ACTIVE	EXHAUSTIVE_7077888	receipt:W1_WITNESS_ARITHMETIC.tsv
+EDGE	tool:loom_witness_num	claim:w6_pow6_46656	supports	1000	0	2	11	MEASURED	ACTIVE	EXACT_46656_WORDS	receipt:W1_WITNESS_ARITHMETIC.tsv
+EDGE	tool:loom_witness_num	claim:sedenion_zd_recovery	supports	1000	0	2	11	MEASURED	ACTIVE	ANNIHILATION_LOCALIZED	receipt:W1_WITNESS_ARITHMETIC.tsv
+EDGE	tool:loom_witness_num	claim:w1_neg_guards	supports	1000	0	2	11	MEASURED	ACTIVE	FAIL_CLOSED_66_67_68	receipt:W1_WITNESS_ARITHMETIC.tsv
