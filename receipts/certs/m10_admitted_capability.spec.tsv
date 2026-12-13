@@ -1,0 +1,15 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec (M10 Admitted Capability sci_comb sid=108)
+claim_id	M10_ADMITTED_CAPABILITY_SCI_COMB
+dataset_path	receipts/M10_CRYSTALLIZATION.tsv
+expected_dataset_sha256	8702e690265fa2e249ec810fa8f729f3ccc188dffb3d0125ee3ae57afd9b9ed8
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	SUPPORTED
+point_est	0.403550
+interval_lo	0.353550
+interval_hi	0.453550
+threshold	0.000000

@@ -1,0 +1,15 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec (M10 Rejected Archive cand_regressing sid=109)
+claim_id	M10_REJECTED_ARCHIVE_CAND_REGRESSING
+dataset_path	receipts/M10_REJECTED_ARCHIVE.tsv
+expected_dataset_sha256	7dc2d1164fa968f102e9a63a2cfc07a97aaaebafed81e62344be2ec8d7e5bf76
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	CONTRADICTED
+point_est	-0.515967
+interval_lo	-0.565967
+interval_hi	-0.465967
+threshold	0.000000
