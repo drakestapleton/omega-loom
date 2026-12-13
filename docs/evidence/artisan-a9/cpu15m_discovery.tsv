@@ -1,0 +1,9 @@
+rank	scale	opcode	op_name	recipe	weight	delta_phys	delta_math	delta_verify	delta_bio	mean_delta	worst_prot	indiv_pass_4	breaker_rc	verdict	role
+0	cpu15m	2	T_AB	sci_physics+sci_bio	0.375	-0.194291	-0.120343	-0.213326	-0.177007	-0.176242	-0.120343	4	0	ADMIT	ADMITTED_ALT
+1	cpu15m	1	T_par	sci_physics+sci_verify+sci_bio	0.375	-0.190394	-0.140991	-0.212912	-0.065049	-0.152337	-0.065049	4	0	ADMIT	ADMITTED_ALT
+2	cpu15m	1	T_par	sci_physics+sci_bio	0.375	-0.193268	-0.122615	-0.206521	-0.175397	-0.174450	-0.122615	4	0	ADMIT	ADMITTED_ALT
+3	cpu15m	2	T_BA	sci_physics+sci_bio	0.375	-0.196134	-0.119434	-0.194865	-0.169807	-0.170060	-0.119434	4	0	ADMIT	ADMITTED_ALT
+4	cpu15m	2	T_BA	sci_physics+sci_verify	0.375	-0.099397	-0.055278	-0.173666	0.129052	-0.049822	0.129052	3	75	REJECT	REJECTED_BLIND
+5	cpu15m	2	T_AB	sci_physics+sci_verify	0.375	-0.099308	-0.059082	-0.161180	0.113612	-0.051489	0.113612	3	75	REJECT	REJECTED_BLIND
+6	cpu15m	5	FORGE	sci_physics+sci_bio	0.375	-0.001905	-0.002599	-0.320331	-0.016891	-0.085432	-0.001905	4	0	ADMIT	WINNER_BLIND_ADMIT
+7	cpu15m	5	FORGE	sci_physics+sci_verify+sci_bio	0.375	-0.000974	-0.001935	-0.182240	-0.025430	-0.052645	-0.000974	4	0	ADMIT	ADMITTED_ALT
