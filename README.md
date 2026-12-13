@@ -14,17 +14,18 @@ Instead of blindly summing specialist adapters and hoping nothing silently break
 
 ## Current Milestone Status
 
-**Status:** Milestone M0 in progress (repository bootstrap, foundational specs, and `omega-evidentia v1.0.0` audit authored; binary inventory auditor `src/loom_inventory.om` and M0 master gate `tests/test_m0.sh` pending completion).
+**Status:** Milestones M0 and M1 complete and verified on live CPU hardware (M2-M8 CPU tracks and M9+ GB10 GPU cross-target parity remain `NOT_RUN`).
 
-**Effect: 8% (1 of 12)** (M0 bootstrap and spec foundation; M0 full gate and M1-M11 `NOT_RUN`).
+**Effect: 17% (2 of 12)** (M0 and M1 PASS; M2-M11 `NOT_RUN`).
 
 | Track | Scope | Current State |
 |---|---|---|
 | M0 Repository Bootstrap & `PIN` | Repo layout, Apache-2.0+LLVM `LICENSE`/`NOTICE`, exact toolchain and sibling repo SHA-256s | Verified (`PIN`) |
 | M0 Foundational Specifications | 5 normative specs (`spec/*.md`) + `AGENTS.md` passing `receipt-lint-cli.js` | Verified (`spec/`) |
 | M0 `omega-evidentia v1.0.0` Audit | Live kernel `--selftest` + honest 31-obligation audit across 5 proof modules | Verified (`receipts/M0_EVIDENTIA_AUDIT.tsv`) |
-| M0 Pure-OM-2 Binary Inventory & Gate | `src/loom_inventory.om`, compatibility matrix, `OM4D02` shard, negative controls `rc=60/61/62`, `tests/test_m0.sh` | Pending (`loom-m0-inv`) |
-| M1-M8 CPU Composition, Proofs, Isolation | Manifest engine, Gram/Mobius analyzer, Q28 certifier, Lean 4 / Evidentia proofs, fresh-process adversary, release gate | `NOT_RUN` |
+| M0 Pure-OM-2 Binary Inventory & Gate | `src/loom_inventory.om`, compatibility matrix, `OM4D02` shard, negative controls `rc=60/61/62`, `tests/test_m0.sh` | Verified (`PASS`, `receipts/M0_INVENTORY_RECEIPT.md`) |
+| M1 `OMLOOM01` Manifest & Dual Composition Core | `src/loom_manifest.om`, `src/loom_core.om` (`F64_CANONICAL` + `Q28_OUTWARD_CERT`), 8 unified `CPU_15.8M` strands, 0-bit parity vs `omega-helix/build/ollm-loom` (`131,072/131,072`, 4/4 `spchord` probes), 100% Q28 vocab enclosure (`4096/4096`), 8 negative controls (`rc=71/71/72/62/67/66/67/61`), `tests/test_m1.sh` | Verified (`PASS`, `receipts/M1_COMPOSITION_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
+| M2-M8 CPU Interference, Proofs, Isolation | Gram/Mobius analyzer, Q28 convex safe region + Farkas witness, Lean 4 / Evidentia proofs, fresh-process adversary, release gate | `NOT_RUN` |
 | M9+ GPU Acceleration / Parity | 48-SM GB10 cross-target parity (deferred until CPU M0-M8 closes) | `NOT_RUN` |
 
 ## Architecture & Normative Specifications
