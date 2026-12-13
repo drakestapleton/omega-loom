@@ -1,0 +1,17 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec (M5 Council)
+claim_id	M5_COUNCIL_RELEASE_SUPPORTED
+dataset_path	receipts/M5_COUNCIL_RECEIPT.tsv
+expected_dataset_sha256	e526e26862726414acfd4adfbdb85d7029ab297b2753128f2598faa8cc9120ba
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	SUPPORTED
+point_est	0.400000
+interval_lo	0.399999
+interval_hi	0.400001
+threshold	0.000000
+conditional	CONDITIONAL
+critique_registry_path	NONE

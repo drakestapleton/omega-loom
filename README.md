@@ -14,9 +14,9 @@ Instead of blindly summing specialist adapters and hoping nothing silently break
 
 ## Current Milestone Status
 
-**Status:** Milestones M0, M1, M2, M3, and M4 complete and verified on live CPU hardware (M5-M8 CPU tracks and M9+ GB10 GPU cross-target parity remain `NOT_RUN`).
+**Status:** Milestones M0, M1, M2, M3, M4, and M5 complete and verified on live CPU hardware (M6-M8 CPU tracks and M9+ GB10 GPU cross-target parity remain `NOT_RUN`).
 
-**Effect: 42% (5 of 12)** (M0, M1, M2, M3, and M4 PASS; M5-M11 `NOT_RUN`).
+**Effect: 50% (6 of 12)** (M0, M1, M2, M3, M4, and M5 PASS; M6-M11 `NOT_RUN`).
 
 | Track | Scope | Current State |
 |---|---|---|
@@ -28,7 +28,8 @@ Instead of blindly summing specialist adapters and hoping nothing silently break
 | M2 Strand Geometry & Higher-Order Mobius Interference | `src/loom_geometry.om` (`G^H`, `G^C` Path A vs Path B `7.28e-12` / `10.98x` speedup, `G^F` vs KL `1.28e-4`, `15/15` PD), `src/loom_interference.om` (`64`-subset Mobius, `933,888` raw-logit checks `RAW_LOGIT_MOBIUS_ZERO_PASS`, Level 2-4 interactions + `20` triple hyperedges in `OM4D02`), 3 negative controls (`rc=64/65/68`), `tests/test_m2.sh` | Verified (`PASS`, `receipts/M2_GEOMETRY_INTERFERENCE_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
 | M3 Decision-Boundary Certificates, Farkas Witnesses & 5 Dual-Verified Proof Modules | `src/loom_witness.om` (`u_max8_all=0.181645174`, `0/20,992` safe-box flips, `Q16/Q28->Q44` retry, all 5 states, 3 equal-standing outcomes + Q28 Farkas witness `y^T b_lo=+0.4008 > 0`, 36-pair witnesses, 5 CLI neg controls `rc=71/72/66/73/74`), 3 sealed Evidentia `OMEC01` outcome certs (`SUPPORTED`/`CONTRADICTED`/`INCONCLUSIVE`, `--neg-emp-to-thm rc=73`), 6 Lean 4.36.0 files (`227/227` `#print axioms`, `0 sorry`, `0 native_decide`, `11` dual `36` thms `DUAL_VERIFIED` `--neg-flip-ge-gt rc=81` + `20` Lean-only, `11/11` broken variants refuted), `tests/test_m3.sh` | Verified (`PASS`, `receipts/M3_DECISION_CERTIFICATES_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
 | M4 Deterministic Conductor, Convex Safe Region & Logged Projection | `src/loom_conductor.om` (Tier-0 non-softmax router `router_sha256=e8a0a8ee...`, 5 pinned policies, all 5 live execution paths across 12 `CPU_15.8M` requests: `3` `EXEC_REQUESTED`, `3` `FAIL_CLOSED_REJECT->FALLBACK`, `3` `LOGGED_PROJECTION->RECERT_PASS->EXEC_PROJECTED` via Dykstra + exact 8x8 ellipsoid projection `mean_p_proj=0.4694 / max_p_proj=0.6826`, `1` `P_max`-ceiling fallback, `1` `EMPTY_SAFE_REGION->Q28_FARKAS->FALLBACK`, `1` `NO_ELIGIBLE_FALLBACK->RECORDED_ABSTENTION`, `0` protected flips), `fixtures/m4_projected_chord.oml` verified by `loom_manifest` + `loom_core` (`4/4` probes `4096/4096` Q28 enclosure), 4 CLI negative controls (`rc=71/72/73/74`), `OM4D02` shard, `tests/test_m4.sh` | Verified (`PASS`, `receipts/M4_CONDUCTOR_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
-| M5-M8 CPU Isolation, Shared-Spine Correlation, Release Gate | Fresh-process OS adversary isolation, shared-spine `rho_spine`, candidate-bound release gate | `NOT_RUN` |
+| M5 Independent Fresh-Process Council, Candidate-Bound `Release(h)` & 6-Level Localization | `src/loom_adversary.om` + `src/loom_council.om` (`26/26` distinct fresh OS child PIDs via `fork`+`/dev/null`+`execenv` clean env + `0555`/`0444` RO evidence store live SHA-256, `retries=0`, 10 real `CPU_15.8M` council cases: `4` `RELEASED`, `6` `BLOCKED`, `3` preserved disagreements, `2` preserved `ADVERSARIAL_INCONCLUSIVE`, unforked Evidentia `2b4737d` kernel + `3/3` sealed `OMEC01` disposition certs, shared-spine `rho_spine=+0.7514` at `w=0.25` / `+0.8271` at `w=0.35` vs `0.0000` Q28 blind spots `ISOLATED_PROCESS_SAME_SPINE`, complete 16-subset 6-level ladder with pure 3-way Level-5 `L5_I_rel=-1.0` & `7` Level-6 projection interactions), 5 CLI negative controls (`rc=71/72/73/74/75`), `OM4D02` shard, `tests/test_m5.sh` | Verified (`PASS`, `receipts/M5_COUNCIL_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
+| M6-M8 CPU Portability, Retention Suite & Stress Closure | Portable capability tree, 4-way retention benchmarks, end-to-end CPU closure | `NOT_RUN` |
 | M9+ GPU Acceleration / Parity | 48-SM GB10 cross-target parity (deferred until CPU M0-M8 closes) | `NOT_RUN` |
 
 ## Architecture & Normative Specifications
