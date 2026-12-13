@@ -2,6 +2,22 @@
 
 `omega-loom` is a Pure Seeded Omega (OM-2) composition, compatibility, numerical safety certification, and isolated adversarial verification engine for frozen `OLLMCK` transformer spines and Merkle-signed `OLLMSP02` razor strands.
 
+## Omega Artisan (A3..A5, A9) & Live Ecosystem Links
+
+Beyond the foundational `M0..M13` and `W1` milestones, `omega-loom` ships the live neural half of the **Omega Artisan (`A0..A10`)** Pure Seeded OM-2 program (CPU-only verified; live GB10 GPU `NOT_RUN` due to external VFIO ring `rc=77`, `XID_DELTA=0`):
+
+- **A3 Neural Weaving (`tests/gate_a3.sh`):** Real `.sp2` specialist weaving on both `GB10_156M` and `CPU_15.8M` with `OMAR01` capsule parity.
+- **A4 Composition Landscapes (`tests/gate_a4.sh`):** Multidimensional `OMLS01` composition landscapes and `OMAR01` `op=7` (`ALLOY`) capsules.
+- **A5 Constrained Forging & Localized Repair (`tests/gate_a5.sh`):** `FORGE` (`op=5`) and `DARN` (`op=11`) neural composition repair verified on live checkpoints.
+- **A9 Blind Autonomous Neural Discovery (`tests/gate_a9.sh`):** Unscripted 120-candidate neural grammar search (`src/loom_discover.om`) scored on Verify CE and submitted blind to `omega-mv` `artisan_breaker` (`A8`), catching real aggregate-cheating recipes while admitting `FORGE` winners with cross-repo verified 128B `OMAR01` `op=5` capsules.
+
+| Ecosystem Partner | Canonical Location | Integration Seam |
+|---|---|---|
+| `omega-mv` | `~/omega-mv` (`https://interplane.io/drakestapleton/omega-mv`) | Pinned `seed/out/omc`, `artisan_breaker` (`A8`), symbolic Artisan `A0..A2`, `A6..A10` (`gate_all_a0_a10.sh`) |
+| `omega-mind4d` | `~/workspace/omega-mind4d` (live `:18140`) | `OM4D02` graph observatory and interactive Artisan Composition Surface (`/api/artisan/surface`) |
+| `omega-verdant` (Omega Studio) | Bare canonical repo `~/git/omega-verdant.git` | `OM4D02` / `OMLS01` Studio bridge consumer |
+| `cortex` | `~/workspace/cortex` (live `:18080`) | `CXLOG001` `artisan` and `science-atlas` memory spaces |
+
 ## What This Unlocks
 
 Instead of blindly summing specialist adapters and hoping nothing silently breaks, `omega-loom` turns multi-strand model composition into an auditable, fail-closed engineering discipline:
