@@ -1,0 +1,17 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec (M8 Single-Shot Sealed G vs F)
+claim_id	M8_BASELINE_G_VS_SEALED_F
+dataset_path	receipts/M8_LEARNED_CONDUCTOR.tsv
+expected_dataset_sha256	9d9d3b5d4473152fc32c7ab38e68cd8adf7f290463acf53a252773511066c8c3
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	CONTRADICTED
+point_est	-0.147453
+interval_lo	-0.253337
+interval_hi	-0.041568
+threshold	0.000000
+conditional	CONDITIONAL
+critique_registry_path	NONE
