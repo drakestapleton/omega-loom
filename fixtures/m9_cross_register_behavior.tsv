@@ -1,0 +1,8 @@
+BEHAVIORAL_CROSS_REGISTER	sci_physics_tail	-0.468347	-1.187592	9.313217	5.751750	SIGN_AGREE	cpu_base=9.781564 gb_base=6.939342 tok=256 both_improved
+BEHAVIORAL_CROSS_REGISTER	sci_math_tail	0.745966	-0.888967	11.206118	6.509784	SIGN_DIVERGE	cpu_base=10.460152 gb_base=7.398751 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	sci_verify_tail	-0.379466	-0.854706	9.944109	5.801105	SIGN_AGREE	cpu_base=10.323575 gb_base=6.655811 tok=256 both_improved
+BEHAVIORAL_CROSS_REGISTER	sci_bio_tail	0.123565	-0.893473	10.444069	6.476016	SIGN_DIVERGE	cpu_base=10.320504 gb_base=7.369489 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	sci_evidentia_tail	0.289689	-0.416624	10.843159	7.316747	SIGN_DIVERGE	cpu_base=10.553470 gb_base=7.733371 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	sci_adversary_tail	0.005460	-0.743283	8.617602	5.163344	SIGN_DIVERGE	cpu_base=8.612142 gb_base=5.906627 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	mixed6_chord_6s	0.498181	-0.993286	9.110323	4.913341	SIGN_DIVERGE	cpu_base=8.612142 gb_base=5.906627 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	sustained_tok_per_s	2.438095	34482.758621	256	105	MEASURED	gb10_156m_cpu_spchord_tok_s post_trunk_compose_ops_s tokens=256 wall_s=105

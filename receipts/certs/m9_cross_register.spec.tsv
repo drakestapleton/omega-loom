@@ -1,0 +1,15 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec (M9 Tier-2 GB10_156M Cross-Register Qualification)
+claim_id	M9_CROSS_REGISTER_GB10_156M
+dataset_path	receipts/M9_GB10_QUALIFICATION.tsv
+expected_dataset_sha256	3a0b73f2b140dfcd089e0c6b93cb4ce7553f76795eecb5ec3026efedbfbdf123
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	SUPPORTED
+point_est	0.853990
+interval_lo	0.678416
+interval_hi	1.029564
+threshold	0.000000

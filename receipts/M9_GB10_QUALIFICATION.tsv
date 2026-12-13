@@ -1,0 +1,27 @@
+section	id	metric_a	metric_b	metric_c	metric_d	status	notes
+STRAND_VERIFY	gb156m_sci_physics	101	49232	61	964533489ef293c4cb0d4ab5c45acf445621c70ac3ced654555e8149d8d56367	PASS	base_h=0xa75f3d5e245dc449 L=12 D=1024 f_exp=64 W4 tamper_rc=61
+STRAND_VERIFY	gb156m_sci_math	102	49232	61	05ec9529ccf4cc518283e79ee804b027090e243a4b91193e7861f2bb44de881f	PASS	base_h=0xa75f3d5e245dc449 L=12 D=1024 f_exp=64 W4 tamper_rc=61
+STRAND_VERIFY	gb156m_sci_verify	103	49232	61	73dfd6aae01d60df563f46d3d22f33f91965ec53616f9b71f11c6bc9fef9385f	PASS	base_h=0xa75f3d5e245dc449 L=12 D=1024 f_exp=64 W4 tamper_rc=61
+STRAND_VERIFY	gb156m_sci_bio	104	49232	61	9c69ced90aeb285810b8182eeb3c9848fe23ef9ec6fd75c76d9ebbc9abe407a1	PASS	base_h=0xa75f3d5e245dc449 L=12 D=1024 f_exp=64 W4 tamper_rc=61
+STRAND_VERIFY	gb156m_sci_evidentia	105	49232	61	1d904138d5f29fd5669638a8e4153abb1d72c0019fac211b46de65981c08d956	PASS	base_h=0xa75f3d5e245dc449 L=12 D=1024 f_exp=64 W4 tamper_rc=61
+STRAND_VERIFY	gb156m_sci_adversary	106	49232	61	55b283c862fea59a1a4a2afb68094596ea52bbcd8be4beecf0d04e478365262a	PASS	base_h=0xa75f3d5e245dc449 L=12 D=1024 f_exp=64 W4 tamper_rc=61
+STRAND_VERIFY	gb156m_zero_id	107	49232	61	1b6e821715205770f9c73517e1aba02112275b1d2b6577a0914a4d71fb72626f	PASS	base_h=0xa75f3d5e245dc449 L=12 D=1024 f_exp=64 W4 tamper_rc=61
+CROSS_REGISTER_REFUSAL	cpu15m_vs_gb156m	62	62	73	72	PASS	cpu_sp2_on_gb10=rc62 gb10_sp2_on_cpu=rc62 tok_mismatch=rc73 manifest_tok=rc72
+GB10_ALGEBRA_PARITY	gb156m_algebra_q28	0	0	4096	4096	PASS	perm_0bit=1 zero_id_0bit=1 q28_encl=4096/4096 D=1024 V=4096
+MCENTERED_CONTRACTION	mcent_vs_direct_d1024_v4096	8660979	77184	19441	0.000000000	PASS	precomp_us pathA_direct_us pathB_mcent_us max_abs_diff speedup=3.970009x
+ALTERNATING_SCHEDULE_BOUND	S4_P6_C1_grace_l1d_64k	4	6	1	19	PASS	L_min=1+(4-1)*ceil(6/1)=19 (49.2KiB strand fits 1/L1D)
+ALTERNATING_SCHEDULE_BOUND	S4_P6_C2_small_cache	4	6	2	10	PASS	L_min=1+(4-1)*ceil(6/2)=10
+ALTERNATING_SCHEDULE_BOUND	S5_P7_C3_mid_cache	5	7	3	13	PASS	L_min=1+(5-1)*ceil(7/3)=13
+ALTERNATING_SCHEDULE_BOUND	S4_P6_C20_grace_l2_1m	4	6	20	1	PASS	L_min=1 (6*49.2KiB=295.4KiB fits in 1MiB CPU L2 & 24MiB GB10 L2 design target)
+LATENCY_AND_SWITCH	chord_6strand_compose_us	29	29	32	64	MEASURED	P50_us P95_us P99_us trials=64 (GB10_156M V=4096 6-strand superposition)
+LATENCY_AND_SWITCH	strand_cold_load_us	129	137	162	64	MEASURED	P50_us P95_us P99_us trials=64 (open+read+Merkle+W4_unpack 49232B)
+LATENCY_AND_SWITCH	strand_warm_switch_us	1	2	4	64	MEASURED	P50_us P95_us P99_us trials=64 (warm in-memory phi_i switch D=1024)
+RSS_ENERGY_AND_GPU	peak_rss_and_sensors	45856	NOT_AVAILABLE_SENSOR	66300	0	BLOCKED_EXTERNAL_VFIO_RING	VmHWM_KiB power_sensor temp_mC gpu_wakes=0 nvidia_mods=0
+BEHAVIORAL_CROSS_REGISTER	sci_physics_tail	-0.468347	-1.187592	9.313217	5.751750	SIGN_AGREE	cpu_base=9.781564 gb_base=6.939342 tok=256 both_improved
+BEHAVIORAL_CROSS_REGISTER	sci_math_tail	0.745966	-0.888967	11.206118	6.509784	SIGN_DIVERGE	cpu_base=10.460152 gb_base=7.398751 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	sci_verify_tail	-0.379466	-0.854706	9.944109	5.801105	SIGN_AGREE	cpu_base=10.323575 gb_base=6.655811 tok=256 both_improved
+BEHAVIORAL_CROSS_REGISTER	sci_bio_tail	0.123565	-0.893473	10.444069	6.476016	SIGN_DIVERGE	cpu_base=10.320504 gb_base=7.369489 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	sci_evidentia_tail	0.289689	-0.416624	10.843159	7.316747	SIGN_DIVERGE	cpu_base=10.553470 gb_base=7.733371 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	sci_adversary_tail	0.005460	-0.743283	8.617602	5.163344	SIGN_DIVERGE	cpu_base=8.612142 gb_base=5.906627 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	mixed6_chord_6s	0.498181	-0.993286	9.110323	4.913341	SIGN_DIVERGE	cpu_base=8.612142 gb_base=5.906627 tok=256 cpu_regressed_gb_improved
+BEHAVIORAL_CROSS_REGISTER	sustained_tok_per_s	2.438095	34482.758621	256	105	MEASURED	gb10_156m_cpu_spchord_tok_s post_trunk_compose_ops_s tokens=256 wall_s=105
