@@ -14,9 +14,9 @@ Instead of blindly summing specialist adapters and hoping nothing silently break
 
 ## Current Milestone Status
 
-**Status:** Milestones M0 and M1 complete and verified on live CPU hardware (M2-M8 CPU tracks and M9+ GB10 GPU cross-target parity remain `NOT_RUN`).
+**Status:** Milestones M0, M1, and M2 complete and verified on live CPU hardware (M3-M8 CPU tracks and M9+ GB10 GPU cross-target parity remain `NOT_RUN`).
 
-**Effect: 17% (2 of 12)** (M0 and M1 PASS; M2-M11 `NOT_RUN`).
+**Effect: 25% (3 of 12)** (M0, M1, and M2 PASS; M3-M11 `NOT_RUN`).
 
 | Track | Scope | Current State |
 |---|---|---|
@@ -25,7 +25,8 @@ Instead of blindly summing specialist adapters and hoping nothing silently break
 | M0 `omega-evidentia v1.0.0` Audit | Live kernel `--selftest` + honest 31-obligation audit across 5 proof modules | Verified (`receipts/M0_EVIDENTIA_AUDIT.tsv`) |
 | M0 Pure-OM-2 Binary Inventory & Gate | `src/loom_inventory.om`, compatibility matrix, `OM4D02` shard, negative controls `rc=60/61/62`, `tests/test_m0.sh` | Verified (`PASS`, `receipts/M0_INVENTORY_RECEIPT.md`) |
 | M1 `OMLOOM01` Manifest & Dual Composition Core | `src/loom_manifest.om`, `src/loom_core.om` (`F64_CANONICAL` + `Q28_OUTWARD_CERT`), 8 unified `CPU_15.8M` strands, 0-bit parity vs `omega-helix/build/ollm-loom` (`131,072/131,072`, 4/4 `spchord` probes), 100% Q28 vocab enclosure (`4096/4096`), 8 negative controls (`rc=71/71/72/62/67/66/67/61`), `tests/test_m1.sh` | Verified (`PASS`, `receipts/M1_COMPOSITION_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
-| M2-M8 CPU Interference, Proofs, Isolation | Gram/Mobius analyzer, Q28 convex safe region + Farkas witness, Lean 4 / Evidentia proofs, fresh-process adversary, release gate | `NOT_RUN` |
+| M2 Strand Geometry & Higher-Order Mobius Interference | `src/loom_geometry.om` (`G^H`, `G^C` Path A vs Path B `7.28e-12` / `10.98x` speedup, `G^F` vs KL `1.28e-4`, `15/15` PD), `src/loom_interference.om` (`64`-subset Mobius, `933,888` raw-logit checks `RAW_LOGIT_MOBIUS_ZERO_PASS`, Level 2-4 interactions + `20` triple hyperedges in `OM4D02`), 3 negative controls (`rc=64/65/68`), `tests/test_m2.sh` | Verified (`PASS`, `receipts/M2_GEOMETRY_INTERFERENCE_RECEIPT.md`; GB10 parity `CPU_ONLY_GB10_PENDING_M9`) |
+| M3-M8 CPU Safe Region, Proofs, Isolation | Q28 convex safe region + Farkas witness, Lean 4 / Evidentia proofs, fresh-process adversary, release gate | `NOT_RUN` |
 | M9+ GPU Acceleration / Parity | 48-SM GB10 cross-target parity (deferred until CPU M0-M8 closes) | `NOT_RUN` |
 
 ## Architecture & Normative Specifications
