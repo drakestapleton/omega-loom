@@ -1,0 +1,11 @@
+# omega-loom Milestone M6 Preregistered 8-Partition SHA-256 Commitment
+# Tokenizer: TOK_CPU_15.8M (/home/drakestapleton/.local/opt/ollm/omega4096.bin) sha256=889fe7f7a44c737ef2b475ac08abb9a7e735c3534d48eb54ef8a7f712c85e7a5
+# Policy: 08_final_sealed.tok is STRICTLY RESERVED UNTOUCHED for M8 (Baseline G vs F). M6 final_sealed_queries=0.
+4d6af6151e42c7e908a4f07115fc1856de4324be5992265bbbbddca6f6eb5808  benchmarks/partitions/01_dev.tok
+75a1dab997a6da1e83a35235e952ad117b310d6c80a199c286f24459616073b8  benchmarks/partitions/02_calibration.tok
+9ad3ef49c7b3125e78c068f3c38a74f34d4ab66de03fa3c986bdb75180277e94  benchmarks/partitions/03_heldout_examples.tok
+002a046ea156c2c32772d5e5c36f698f45d0665264c77e5796b7fe561b5c6168  benchmarks/partitions/04_heldout_families.tok
+a6f1faaf547f541ed008d0f27b7ff7a721e59891a74599c967cae5aa41572085  benchmarks/partitions/05_adversarial.tok
+d9173d54ac63ea1513902460c45b600c4812e6986c0b603144525c8beef225ff  benchmarks/partitions/06_retention.tok
+d0eccfb1d303058819eeb671754a49143ae75e54d8c7af45ad7e5f19ecc15211  benchmarks/partitions/07_composition.tok
+fd66c2cbf00293dd3457a986d4dc7d91eb37d37b22ff4291fa963fb0d5c1135f  benchmarks/partitions/08_final_sealed.tok

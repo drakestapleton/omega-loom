@@ -1,0 +1,17 @@
+# Evidentia 3-Axis OMEC01 Certificate Spec (M6 CPU Campaign)
+claim_id	M6_FINAL_SEALED_M8_RESERVE
+dataset_path	receipts/m6_om4d_shards.tsv
+expected_dataset_sha256	59027962655d2963f6621600bc50aaaee3f8f0d251cf8d8310ee22fbe21ebd1f
+kernel_manifest_path	fixtures/loom_m3_dual.manifest.tsv
+kernel_bin_path	/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel
+proof_path	fixtures/loom_m3_dual.omev
+proof_status	EVIDENTIA_VERIFIED
+promote_empirical_to_theorem	0
+claimed_evidence_grade	2
+outcome	INCONCLUSIVE
+point_est	0.000000
+interval_lo	-0.000010
+interval_hi	0.000010
+threshold	0.000000
+conditional	CONDITIONAL
+critique_registry_path	NONE
