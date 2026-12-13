@@ -1,0 +1,14 @@
+record_type	slug_or_src	kind_or_dst	rel_or_title	x_or_weight	y_or_gauge	z_evid	t_causal	epistemic_state	disposition	sha256_or_metric	provenance
+NODE	tool:loom_witness_v13	repo	Pure OM-2 W2 OM-3 Witness v1.3 4-Channel ObserverMask and Cell Engine	100	-300	2	12	MEASURED	ACTIVE	PURE_OM2_ZERO_C_ZERO_PY	file:src/loom_witness_v13.om|neg_ctrls:66,76,77,78,61
+NODE	spec:OMWN01_WITNESS	note	Canonical OMWN01 and OMWD01 Binary Wire Format and Adapter Spec	160	-220	2	12	MEASURED	ACTIVE	OMWN01_96B_144B_FNV64	ref:omega-mv/spec/OMWN01_WITNESS.md
+NODE	claim:w4_four_channel	discovery	4-Channel Witness W=(P,N,R_alg,R_trunc) Conservation and 3-Channel Compat	240	-160	3	12	FORMALLY_PROVED	ACTIVE	TOTAL_CONSERVED_3CH_COMPAT	proof:proofs/LoomWitnessV13.lean
+NODE	claim:observer_mask_8bit	discovery	8-Bit ObserverMask Rejecting A=(1,0,2,0) vs B=(1,0,0,2) Sign Conflation	240	-80	3	12	FORMALLY_PROVED	ACTIVE	OBS_MASK_8B_RC76	proof:proofs/LoomWitnessV13.lean|rc=76
+NODE	claim:cell_gauge_sep	discovery	Cell=(W_causal,Gamma_gauge,H_morphism) Separating Coordinate vs Causal Cancellation	240	0	3	12	FORMALLY_PROVED	ACTIVE	HIDDEN_CENTERED_FISHER_3_FRAMES	file:src/loom_witness_v13.om|proof:proofs/LoomWitnessV13.lean
+NODE	claim:outward_interval_law	discovery	Outward Interval ASSOC_REP=0 vs ENCLOSURE_PRESERVING=1 Law Separation	240	80	3	12	FORMALLY_PROVED	ACTIVE	LHS_4_6_NE_RHS_5_5_RC78	proof:proofs/LoomWitnessV13.lean|rc=78
+NODE	claim:adapter_loom_v1	receipt	ADAPTER_LOOM_V1 Exit-Code Preservation (66/76/77/78/61) and OMWN01 Parity	240	160	2	12	MEASURED	ACTIVE	ADAPTER_66_76_77_78_61	receipt:receipts/W2_WITNESS_V13_RECEIPT.md
+EDGE	tool:loom_witness_v13	spec:OMWN01_WITNESS	supports	1000	0	2	12	MEASURED	ACTIVE	BYTE_EXACT_OMWN01_OMWD01	file:src/loom_witness_v13.om
+EDGE	tool:loom_witness_v13	claim:w4_four_channel	supports	1000	0	3	12	FORMALLY_PROVED	ACTIVE	W4_EXACT_ARITHMETIC	proof:proofs/LoomWitnessV13.lean
+EDGE	tool:loom_witness_v13	claim:observer_mask_8bit	supports	1000	0	3	12	FORMALLY_PROVED	ACTIVE	SIGN_CONFLATION_REFUSED	proof:proofs/LoomWitnessV13.lean
+EDGE	tool:loom_witness_v13	claim:cell_gauge_sep	supports	1000	0	3	12	FORMALLY_PROVED	ACTIVE	GAUGE_INVARIANT_CAUSAL	proof:proofs/LoomWitnessV13.lean
+EDGE	tool:loom_witness_v13	claim:outward_interval_law	supports	1000	0	3	12	FORMALLY_PROVED	ACTIVE	INTERVAL_REASSOC_REFUSED	proof:proofs/LoomWitnessV13.lean
+EDGE	tool:loom_witness_v13	claim:adapter_loom_v1	supports	1000	0	2	12	MEASURED	ACTIVE	LOOM_W1_W2_COMPAT	receipt:receipts/W2_WITNESS_V13_RECEIPT.md
