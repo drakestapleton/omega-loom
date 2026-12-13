@@ -73,8 +73,8 @@ Source: `receipts/m0_om4d_shards.tsv` (12-column schema matching `spec/epistemic
 
 ## 4. Independent `omega-evidentia v1.0.0` Capability Audit
 
-Source: `receipts/M0_EVIDENTIA_AUDIT.tsv` (authored and verified against `omega-evidentia` tag `v1.0.0`, commit `f85e1488c0f7011689a54809b59e388c83d5ca3b`).
-- Pinned kernel binary: `evidentia_kernel` (`sha256 = 1d9c0f07c401fd31213cf76995fcfea2432c4aa24c2eb794eb6c4e1f16c80131`), live `--selftest` `PASS`.
+Source: `receipts/M0_EVIDENTIA_AUDIT.tsv` (originally authored against `omega-evidentia` tag `v1.0.0`, commit `f85e1488c0f7011689a54809b59e388c83d5ca3b`; re-validated against patched unforked commit `2b4737d2673162f284f9313be744973c45f6573e` after upstream `EVID-SOUNDNESS-002` quarantined `v1.0.0` `1d9c0f07c401fd31213cf76995fcfea2432c4aa24c2eb794eb6c4e1f16c80131` as `LEGACY_UNTRUSTED`).
+- Pinned patched kernel binary (`2b4737d`, zero kernel forks): `evidentia_kernel` (`sha256 = 0e664d3d3f6fd46e84827787ae446e7ca0c2f436aebf121c8f967574a6057cc8`), live `--selftest` `PASS` (15/15 negative controls `rc=71..83`; supersedes quarantined `v1.0.0` digest `1d9c0f07...`).
 - Pinned frontend binary: `evidentia_frontend` (`sha256 = dc80fa7a87c4ba9fb20fcedd9f04235959f599854483d174231689a037648701`), live `--neg-flip-ge-gt` `rc=81` `PASS`.
 - Total planned Loom proof obligations audited: **`31`** across 5 modules -> **`11` `EVIDENTIA_SUPPORTED_DUAL`** and **`20` `LEAN_ONLY_EVIDENTIA_UNSUPPORTED`** (all M4+ Lean 4 proofs `NOT_RUN` in M0; M4+ policy mandates `0 sorry`, `0 native_decide`, `axioms: [propext, Classical.choice, Quot.sound]`, and broken-model `negative_controls` refuted, with zero theorem weakening):
 

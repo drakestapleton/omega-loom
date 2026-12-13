@@ -1,12 +1,12 @@
 # Milestone M3 Part B Proof & Semantic Audit Receipt (omega-loom)
 # Generated against:
 #   - Lean 4.36.0 (~/.elan/bin/lean -DwarningAsError=true, 0 sorry, 0 native_decide, zero Mathlib)
-#   - omega-evidentia v1.0.0 (commit f85e1488c0f7011689a54809b59e388c83d5ca3b, zero kernel forks)
-#   - build/evidentia_kernel sha256=1d9c0f07c401fd31213cf76995fcfea2432c4aa24c2eb794eb6c4e1f16c80131
+#   - omega-evidentia patched 2b4737d2673162f284f9313be744973c45f6573e (zero kernel forks; live re-validated from v1.0.0 f85e1488c0f7011689a54809b59e388c83d5ca3b after EVID-SOUNDNESS-002 quarantine of 1d9c0f07...)
+#   - build/evidentia_kernel sha256=0e664d3d3f6fd46e84827787ae446e7ca0c2f436aebf121c8f967574a6057cc8
 #   - build/evidentia_frontend sha256=dc80fa7a87c4ba9fb20fcedd9f04235959f599854483d174231689a037648701
 #   - spec/loom_m3_dual.espec sha256=63b6fb5bc0be09b53368ba55cf653d855f356695bd4d03be6159ff176a3eb9ea
 #   - fixtures/loom_m3_dual.omev sha256=69c4211364cf3772a6d875a471cbe8a69a2dd660c1c74109fbff7db8ab577b66
-#   - fixtures/loom_m3_dual.manifest.tsv sha256=e2bda7056011157786642909e6b175dfe1eb04dcb02f156bcaad2d117ebb7bf9
+#   - fixtures/loom_m3_dual.manifest.tsv sha256=89d4a32a728643c8adb8dd95569c6cfdd65446698edde1781753f2299022ac16
 # Dual-verification receipts:
 #   - verify-dual: DUAL_VERIFIED defs=8 thms=36 kernel_rc=0 lean_checked=1 (rc=0)
 #   - verify-dual --no-lean: EVIDENTIA_VERIFIED_ONLY defs=8 thms=36 kernel_rc=0 lean_checked=0 (rc=0)

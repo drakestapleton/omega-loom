@@ -16,7 +16,7 @@ OMC="${OMC:-/home/drakestapleton/omega-mv/seed/out/omc}"
 EXP_OMC_SHA="6ac2b1e7bd9b37f8800a0199960f9cb8170707d9fc58f51f3f00125a2d070173"
 INSPECTOR="${INSPECTOR:-/home/drakestapleton/.local/bin/omega-inspector}"
 EVID_KERNEL="${EVID_KERNEL:-/home/drakestapleton/workspace/omega-evidentia/build/evidentia_kernel}"
-EXP_EVID_KERNEL_SHA="1d9c0f07c401fd31213cf76995fcfea2432c4aa24c2eb794eb6c4e1f16c80131"
+EXP_EVID_KERNEL_SHA="0e664d3d3f6fd46e84827787ae446e7ca0c2f436aebf121c8f967574a6057cc8"
 LINTER="${LINTER:-/home/drakestapleton/workspace/omega-harness/cli/dist/receipt-lint-cli.js}"
 
 echo "=== omega-loom Milestone M0 Verification Gate ==="
