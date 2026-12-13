@@ -1,0 +1,30 @@
+record_type	slug_or_src	kind_or_dst	rel_or_title	x_or_weight	y_or_gauge	z_evid	t_causal	epistemic_state	disposition	sha256_or_metric	provenance
+NODE	tool:loom_om4_weave	repo	Pure OM-2 M13 Dynamic Principia Weave 3-Layer Lineage and OM4C01 Packager	100	-300	2	13	MEASURED	ACTIVE	live_papers=592	file:src/loom_om4_weave.om|unwoven=0|neg_ctrls:71,73,61,76
+NODE	paper:ym-volume-25136494	paper	External Yang-Mills Zenodo Volume 25136494 (Uncapsulated R_trunc=1)	180	-240	1	13	MEASURED	ACTIVE	R_trunc=1|doi:10.5281/zenodo.25136494	R_trunc=1|UNCAPSULATED_EXTERNAL_ZENODO
+NODE	lineage:layer1_tex_citations	receipt	Layer 1 Machine Lineage: Live LaTeX Citation Scan Over omega-principia/paper	220	-180	2	13	MEASURED	ACTIVE	tex=607|zenodo=1063|pnum=1178|bib=972|cite=426	basis=citation|dir:omega-principia/paper
+NODE	lineage:layer2_lean_proofs	discovery	Layer 2 Machine Lineage: Real Lean 4 Proof Modules Across Principia and Loom	220	-120	3	13	FORMALLY_PROVED	ACTIVE	prin_lean=741|loom_lean=9	basis=code-proof|dirs:omega-principia/proofs+omega-loom/proofs
+NODE	lineage:layer3_om_primitives	receipt	Layer 3 Machine Lineage: Shared Pure-OM-2 Wire Primitives OMSC01 OMWN01 OM4C01	220	-60	2	13	MEASURED	ACTIVE	OMSC01=3|OMWN01=2|OM4C01=1	basis=code-proof|dir:omega-loom/src
+NODE	queue:01_physics_ym_council7_w025	receipt	Empirical Crystallization Queue Item for Regressing CE Delta	280	0	2	13	MEASURED	ACTIVE	ce_delta=+0.026980	receipt:receipts/M13_CRYSTALLIZATION_QUEUE.tsv|mode=council7_w025
+NODE	queue:02_math_nt_primary_w025	receipt	Empirical Crystallization Queue Item for Regressing CE Delta	280	40	2	13	MEASURED	ACTIVE	ce_delta=+0.003199	receipt:receipts/M13_CRYSTALLIZATION_QUEUE.tsv|mode=primary_w025
+NODE	om4c01:sci_physics	cortex-circuit	Canonical 128-Byte OM4C01 Capability Capsule for Active CPU_15.8M Strand	340	0	2	13	MEASURED	ACTIVE	fnv64=0xc133f61eee5265d6	receipt:receipts/M13_OM4C01_STRANDS.tsv|sid=101
+NODE	om4c01:sci_math	cortex-circuit	Canonical 128-Byte OM4C01 Capability Capsule for Active CPU_15.8M Strand	340	30	2	13	MEASURED	ACTIVE	fnv64=0xca189855bba6fc49	receipt:receipts/M13_OM4C01_STRANDS.tsv|sid=102
+NODE	om4c01:sci_verify	cortex-circuit	Canonical 128-Byte OM4C01 Capability Capsule for Active CPU_15.8M Strand	340	60	2	13	MEASURED	ACTIVE	fnv64=0xa488bacf7c70d677	receipt:receipts/M13_OM4C01_STRANDS.tsv|sid=103
+NODE	om4c01:sci_bio	cortex-circuit	Canonical 128-Byte OM4C01 Capability Capsule for Active CPU_15.8M Strand	340	90	2	13	MEASURED	ACTIVE	fnv64=0xcb32290092612f88	receipt:receipts/M13_OM4C01_STRANDS.tsv|sid=104
+NODE	om4c01:sci_evidentia	cortex-circuit	Canonical 128-Byte OM4C01 Capability Capsule for Active CPU_15.8M Strand	340	120	2	13	MEASURED	ACTIVE	fnv64=0x425447af0d51ff37	receipt:receipts/M13_OM4C01_STRANDS.tsv|sid=105
+NODE	om4c01:sci_adversary	cortex-circuit	Canonical 128-Byte OM4C01 Capability Capsule for Active CPU_15.8M Strand	340	150	2	13	MEASURED	ACTIVE	fnv64=0x6b6917a2ba19747d	receipt:receipts/M13_OM4C01_STRANDS.tsv|sid=106
+NODE	om4c01:zero_id	cortex-circuit	Canonical 128-Byte OM4C01 Capability Capsule for Active CPU_15.8M Strand	340	180	2	13	MEASURED	ACTIVE	fnv64=0x3bc4d092579ae1c4	receipt:receipts/M13_OM4C01_STRANDS.tsv|sid=107
+NODE	om4c01:sci_comb	cortex-circuit	Canonical 128-Byte OM4C01 Capability Capsule for Active CPU_15.8M Strand	340	210	2	13	MEASURED	ACTIVE	fnv64=0x70e8b6cab9d7e19b	receipt:receipts/M13_OM4C01_STRANDS.tsv|sid=108
+EDGE	tool:loom_om4_weave	paper:ym-volume-25136494	supports	1000	0	1	13	MEASURED	ACTIVE	R_trunc=1	R_trunc=1|UNCAPSULATED_EXTERNAL_ZENODO
+EDGE	tool:loom_om4_weave	lineage:layer1_tex_citations	supports	1000	0	2	13	MEASURED	ACTIVE	LAYER1_TEX_SCAN	basis=citation|dir:omega-principia/paper
+EDGE	tool:loom_om4_weave	lineage:layer2_lean_proofs	supports	1000	0	2	13	MEASURED	ACTIVE	LAYER2_LEAN_SCAN	basis=code-proof|proof:proofs/LoomOm4Weave.lean
+EDGE	tool:loom_om4_weave	lineage:layer3_om_primitives	supports	1000	0	2	13	MEASURED	ACTIVE	LAYER3_OM_PRIMITIVES	basis=code-proof|OMSC01+OMWN01+OM4C01
+EDGE	tool:loom_om4_weave	queue:01_physics_ym_council7_w025	contradicts	1000	0	2	13	MEASURED	ACTIVE	POSITIVE_CE_DELTA	receipt:receipts/M13_CRYSTALLIZATION_QUEUE.tsv
+EDGE	tool:loom_om4_weave	queue:02_math_nt_primary_w025	contradicts	1000	0	2	13	MEASURED	ACTIVE	POSITIVE_CE_DELTA	receipt:receipts/M13_CRYSTALLIZATION_QUEUE.tsv
+EDGE	tool:loom_om4_weave	om4c01:sci_physics	supports	1000	0	2	13	MEASURED	ACTIVE	OM4C01_128B_VERIFIED	receipt:receipts/M13_OM4C01_STRANDS.tsv
+EDGE	tool:loom_om4_weave	om4c01:sci_math	supports	1000	0	2	13	MEASURED	ACTIVE	OM4C01_128B_VERIFIED	receipt:receipts/M13_OM4C01_STRANDS.tsv
+EDGE	tool:loom_om4_weave	om4c01:sci_verify	supports	1000	0	2	13	MEASURED	ACTIVE	OM4C01_128B_VERIFIED	receipt:receipts/M13_OM4C01_STRANDS.tsv
+EDGE	tool:loom_om4_weave	om4c01:sci_bio	supports	1000	0	2	13	MEASURED	ACTIVE	OM4C01_128B_VERIFIED	receipt:receipts/M13_OM4C01_STRANDS.tsv
+EDGE	tool:loom_om4_weave	om4c01:sci_evidentia	supports	1000	0	2	13	MEASURED	ACTIVE	OM4C01_128B_VERIFIED	receipt:receipts/M13_OM4C01_STRANDS.tsv
+EDGE	tool:loom_om4_weave	om4c01:sci_adversary	supports	1000	0	2	13	MEASURED	ACTIVE	OM4C01_128B_VERIFIED	receipt:receipts/M13_OM4C01_STRANDS.tsv
+EDGE	tool:loom_om4_weave	om4c01:zero_id	supports	1000	0	2	13	MEASURED	ACTIVE	OM4C01_128B_VERIFIED	receipt:receipts/M13_OM4C01_STRANDS.tsv
+EDGE	tool:loom_om4_weave	om4c01:sci_comb	supports	1000	0	2	13	MEASURED	ACTIVE	OM4C01_128B_VERIFIED	receipt:receipts/M13_OM4C01_STRANDS.tsv

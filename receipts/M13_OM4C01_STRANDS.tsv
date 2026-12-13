@@ -1,0 +1,9 @@
+strand_id	sid	semantic_id	semantic_id_fnv64	evidence_tier	claim_tier	observer_mask	retention_flags	om4c01_bytes	om4c01_fnv64	proof_sha256	receiver_verified
+sci_physics	101	omega.loom.strand.sci_physics.v1	0x1f31847384a162d9	1	1	255	15	128	0xc133f61eee5265d6	574a4996f1e0f0b2e92a38371490783770063ab361199f526bf1d48acd2b4d46	1
+sci_math	102	omega.loom.strand.sci_math.v1	0x2b81891318742cf6	1	1	255	15	128	0xca189855bba6fc49	18012bb404f76d4087e566a40082ad15e4426bd41693352e235bd005983c101a	1
+sci_verify	103	omega.loom.strand.sci_verify.v1	0x960302cfe088405f	1	1	255	15	128	0xa488bacf7c70d677	b0be7633bdbb52b3a556af352dead6502cb280e2ddd04b470d6ea4ef8a8f9878	1
+sci_bio	104	omega.loom.strand.sci_bio.v1	0x7bc84a82f216eaac	1	1	255	15	128	0xcb32290092612f88	4c0db5bd1827b9015e133d0079b7d2467ea1187ef7da8317e6381d78419023c8	1
+sci_evidentia	105	omega.loom.strand.sci_evidentia.v1	0xe234537e820ba8a1	1	1	255	15	128	0x425447af0d51ff37	2cc9bf79103d738973ffb0f6197cb26d0fa71243b6e99e23bd27635641accf33	1
+sci_adversary	106	omega.loom.strand.sci_adversary.v1	0x0be80d52ac7d9ddb	1	1	255	15	128	0x6b6917a2ba19747d	3bbc4d454746a4da9d4d43efee2efdfc02f8c5020415f5169948a972fcc6f5ba	1
+zero_id	107	omega.loom.strand.zero_id.v1	0xce99f6ccf9ca11fa	1	1	255	15	128	0x3bc4d092579ae1c4	421f1af79f78b7ddcdd5c384b28b19c1031e5cca150c647a3dfe01118ecaf8a0	1
+sci_comb	108	omega.loom.strand.sci_comb.v1	0x50f3913d0fb7f447	1	1	255	15	128	0x70e8b6cab9d7e19b	397d4db763baffb3718dc4290e23156f92b327bafcc407dc8180ebf13e767ef9	1

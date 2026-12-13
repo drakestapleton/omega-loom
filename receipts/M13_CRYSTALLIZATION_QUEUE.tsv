@@ -1,0 +1,3 @@
+pillar_id	primary_strand	sid	regressing_mode	ce_delta	safe_chord_mode	safe_chord_delta	action	r_trunc_policy
+01_physics_ym	sci_physics	101	council7_w025	+0.026980	primary_w025	-0.011638	QUEUE_CRYSTALLIZE_COUNCIL7_GUARD	EMPIRICAL_BOUNDED_SAFE_CHORD_ENFORCED
+02_math_nt	sci_math	102	primary_w025	+0.003199	council7_w025	-0.091771	QUEUE_CRYSTALLIZE_SINGLE_STRAND	EMPIRICAL_BOUNDED_SAFE_CHORD_ENFORCED
