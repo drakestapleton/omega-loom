@@ -184,6 +184,7 @@ global mc_len ulong 32
 
 note CLI flags and paths
 text fl_build      "build"
+text fl_build_fin  "build-final"
 text fl_trace      "--trace-chain"
 text fl_self       "--selftest"
 text fl_neg_spoof  "--neg-epistemic-spoof"
@@ -191,6 +192,7 @@ text fl_neg_flat   "--neg-hyperedge-flatten"
 text fl_neg_hol    "--neg-holonomy-as-contradiction"
 
 text p_def_out     "receipts/loom_m7_unified_shards.tsv"
+text p_final_out   "receipts/loom_final_unified_shards.tsv"
 text p_s0          "receipts/m0_om4d_shards.tsv"
 text p_s1          "receipts/m1_om4d_shards.tsv"
 text p_s2          "receipts/m2_om4d_shards.tsv"
@@ -198,6 +200,9 @@ text p_s3          "receipts/m3_om4d_shards.tsv"
 text p_s4          "receipts/m4_om4d_shards.tsv"
 text p_s5          "receipts/m5_om4d_shards.tsv"
 text p_s6          "receipts/m6_om4d_shards.tsv"
+text p_s8          "receipts/m8_om4d_shards.tsv"
+text p_s9          "receipts/m9_om4d_shards.tsv"
+text p_s10         "receipts/m10_om4d_shards.tsv"
 text p_m2_gram     "receipts/M2_GRAM_GEOMETRY.tsv"
 text p_m2_mob      "receipts/M2_INTERFERENCE_MOBIUS.tsv"
 text p_m3_cert     "receipts/M3_DECISION_CERTIFICATES.tsv"
@@ -220,6 +225,8 @@ text tk_repo    "repo"
 text tk_cortex  "cortex-circuit"
 text tk_receipt "receipt"
 text tk_disc    "discovery"
+text tk_meas    "measurement"
+text tk_hwgate  "hardware-gate"
 
 text tr_sup     "supports"
 text tr_con     "contradicts"
@@ -1001,6 +1008,12 @@ fn parse_kind_in off ulong n ulong to ulong
   end
   if in_eq_text off n tk_disc
     ret K_DISC
+  end
+  if in_eq_text off n tk_meas
+    ret K_RECEIPT
+  end
+  if in_eq_text off n tk_hwgate
+    ret K_RECEIPT
   end
   ret ulong 99
 end
@@ -3385,7 +3398,7 @@ note =========================================================================
 note Main build driver and CLI entrypoint
 note =========================================================================
 
-fn run_build plen ulong to int
+fn run_build_core plen ulong include_m8_10 ulong to int
   ingest_shard_file p_s0
   ingest_shard_file p_s1
   ingest_shard_file p_s2
@@ -3397,6 +3410,11 @@ fn run_build plen ulong to int
   ingest_m3_m4_m5_metrics
   ingest_m6_metrics
   add_m7_inferred_and_trace_links
+  if eq include_m8_10 ulong 1
+    ingest_shard_file p_s8
+    ingest_shard_file p_s9
+    ingest_shard_file p_s10
+  end
 
   rc = verify_unified_graph
   if ne rc int 0
@@ -3450,6 +3468,14 @@ fn run_build plen ulong to int
   ret int 0
 end
 
+fn run_build plen ulong to int
+  ret run_build_core plen ulong 0
+end
+
+fn run_build_final plen ulong to int
+  ret run_build_core plen ulong 1
+end
+
 fn main to int
   ac = argcnt
   if le ac long 1
@@ -3488,6 +3514,16 @@ fn main to int
       end
     end
     ret run_build plen
+  end
+  if arg_eq al fl_build_fin
+    plen = set_out_path_text p_final_out
+    if ge ac long 3
+      pl2 = argread ulong 2 out_path ulong 0 ulong 1020
+      if gt pl2 long 0
+        plen = ulong pl2
+      end
+    end
+    ret run_build_final plen
   end
   wr_fd int 2 msg_usage
   ret int 2
