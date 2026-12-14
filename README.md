@@ -2,6 +2,12 @@
 
 `omega-loom` is a Pure Seeded Omega (OM-2) composition, compatibility, numerical safety certification, and isolated adversarial verification engine for frozen `OLLMCK` transformer spines and Merkle-signed `OLLMSP02` razor strands.
 
+## M13 weight replays
+
+**Both local W4 copies failed transfer.** Each preserved all 3,138 frozen successes in the 32 windows used for selection. On 212 later blocks the physics copy lost five successes and gained six. The math copy lost 13 and gained 13. Both remain outside model routing. The [replay receipt](receipts/M13_QUEUE_REPLAY.md) connects each decision to the [original queue](receipts/M13_CRYSTALLIZATION_QUEUE.tsv), [37 changed predictions](receipts/M13_TRANSFER_CHANGES.tsv) and [Lean proof of the limits of uniform rescaling](proofs/bridges/QueuePair.lean).
+
+Run `bash tests/test_m13_om4_weave.sh` to check the historical gap, current 672-byte YM capsule, direct Lean imports, independent breaker and local replays. Run `bash tests/test_m13_queue.sh --suffix` to regenerate the later blocks from the original sources. Use `bash tests/test_m13_queue.sh --proposal DIR` for future copies. A proposal must retain every success of both the frozen checkpoint and its parent on every block. The test cannot install weights.
+
 ## Omega Artisan (A3..A5, A9) & Live Ecosystem Links
 
 Beyond the foundational `M0..M13` and `W1` milestones, `omega-loom` ships the live neural half of the **Omega Artisan (`A0..A10`)** Pure Seeded OM-2 program (CPU-only verified; live GB10 GPU `NOT_RUN` due to external VFIO ring `rc=77`, `XID_DELTA=0`):

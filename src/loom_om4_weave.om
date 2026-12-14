@@ -6,7 +6,7 @@ note src/loom_om4_weave.om -- Pure Seeded OM-2 Milestone M13 Engine
 note Implements:
 note   1. Dynamic zero-drift live library.json ingester (zero hardcoded 592/593;
 note      asserts verified_live_papers == live_library_count && unwoven == 0 for any N)
-note      + honest R_trunc=1 | UNCAPSULATED_EXTERNAL_ZENODO flag for ym-volume-25136494
+note      + R_trunc=1 until the pinned ym-volume-25136494 receipt is present
 note   2. 3-layer machine lineage scanner:
 note      - Layer 1: scans omega-principia/paper/*.tex (zenodo.<id>, Paper #N, \bibitem, \cite)
 note      - Layer 2: counts real Lean 4 proof modules in omega-principia/proofs/ + omega-loom/proofs/
@@ -46,6 +46,7 @@ text p_def_lib           "/home/drakestapleton/workspace/omega-principia/docs/li
 text p_prin_paper_dir    "/home/drakestapleton/workspace/omega-principia/paper"
 text p_prin_proof_dir    "/home/drakestapleton/workspace/omega-principia/proofs"
 text p_loom_proof_dir    "proofs"
+text p_loom_bridge_dir   "proofs/bridges"
 text p_loom_src_dir      "src"
 text p_eval_tsv          "receipts/M12_PRINCIPIA_STRAND_EVAL.tsv"
 text p_reg_tsv           "fixtures/m10_strand_registry.tsv"
@@ -53,6 +54,21 @@ text p_out_queue         "receipts/M13_CRYSTALLIZATION_QUEUE.tsv"
 text p_out_overlay       "receipts/m13_om4_weave_overlay.tsv"
 text p_out_strands       "receipts/M13_OM4C01_STRANDS.tsv"
 text p_out_phys_cap      "fixtures/m13_sci_physics.om4c01"
+
+note Exact OMSC01 from omega-principia 5279e5fbe8d0668412964a0db42d4964be073a1a
+note paper/ym_volume.omp SHA256 70203b16a17869489070cb60cfa77e70f78263b5294f28ef7637f24a89eb33ca.
+note Eight 84-byte slices in wire order. The independent inspector checks
+note the envelope. Presence establishes provenance only.
+text ym_name "ym_volume.omp"
+text ym_pin0 "4f4d5343303101001f000000ff030000d9e0ae8fca0fa57db1551cf33bf53ada00000000000000000000313043534d4f01000000000000000100000084000100da43aeb0499620057a1713495bc304bd01000000"
+text ym_pin1 "00000000c9432ebe318902c50100000000000000c9432ebe318902c50200000000000000030000008400010037b8f940f0c978d4aca5b15900e4c3da01000000000000007f47d6695d0e3e1c0200000000000000"
+text ym_pin2 "7f47d6695d0e3e1c030000000000000007000000840001000900000000000000b76300000000000001000000000000000eaa8ef1c8e5916403000000000000000eaa8ef1c8e5916404000000000000000f000000"
+text ym_pin3 "8400010084000000000000000600000000000000010000000000000025a8b2058f386d53040000000000000025a8b2058f386d5305000000000000001f000000840001000970da01fe2fcef580d6dadfbc013d87"
+text ym_pin4 "0100000000000000006e7cdd0847d0c60500000000000000006e7cdd0847d0c606000000000000003f00000084000100c4b0ec6b4c853f8bf5696cd43b014e43010000000000000075579851b2f0937606000000"
+text ym_pin5 "0000000075579851b2f0937607000000000000007f00060084000100d1d1d762223218951dab6be17e960db70100000000000000c63cfea5b547112a0700000000000000c63cfea5b547112a0800000000000000"
+text ym_pin6 "ff0006008400010002b434e03fbe039d414b5282cdc082aa0100000000000000331f0d9d837e4d530800000000000000331f0d9d837e4d530900000000000000ff010600840001003383a68c6d5d1f933c3c9021"
+text ym_pin7 "624bbca4010000008e000000cf9e7eca38ff9a490900000000000000cf9e7eca38ff9a490a00000000000000ff030600840001008ed396b314dc3f56ec6ac3945602b272010000008e000000b1551cf33bf53ada"
+global g_ym uchar 673
 
 note CLI flags
 text flg_selftest        "--selftest"
@@ -127,7 +143,8 @@ text s_nl                "\n"
 text s_tab               "\t"
 text s_usage             "USAGE loom_om4_weave [--selftest|--build|--library PATH|--verify-om4c01 PATH|--neg-missing-live-paper|--neg-indiv-regress|--neg-tamper-om4c01|--neg-self-cert]\n"
 text s_selftest_a        "M13_SELFTEST_PASS live_papers="
-text s_selftest_b        " unwoven=0 ym_rtrunc=1 tex_files="
+text s_selftest_b        " unwoven=0 ym_rtrunc="
+text s_selftest_tex      " tex_files="
 text s_selftest_c        " lean_files="
 text s_selftest_d        " om_syms="
 text s_selftest_e        " queue="
@@ -161,6 +178,8 @@ text h_strands           "strand_id\tsid\tsemantic_id\tsemantic_id_fnv64\teviden
 text h_om4d              "record_type\tslug_or_src\tkind_or_dst\trel_or_title\tx_or_weight\ty_or_gauge\tz_evid\tt_causal\tepistemic_state\tdisposition\tsha256_or_metric\tprovenance\n"
 text ov_n_tool_1         "NODE\ttool:loom_om4_weave\trepo\tPure OM-2 M13 Dynamic Principia Weave 3-Layer Lineage and OM4C01 Packager\t100\t-300\t2\t13\tMEASURED\tACTIVE\tlive_papers="
 text ov_n_tool_2         "\tfile:src/loom_om4_weave.om|unwoven=0|neg_ctrls:71,73,61,76\n"
+text ov_n_local "NODE\tpaper:ym-volume-25136494\tpaper\tYang-Mills volume 25136494 with local 672-byte capsule\t180\t-240\t2\t13\tMEASURED\tACTIVE\tR_trunc=0|doi:10.5281/zenodo.25136494\tsha256:70203b16a17869489070cb60cfa77e70f78263b5294f28ef7637f24a89eb33ca\n"
+text ov_e_local "EDGE\ttool:loom_om4_weave\tpaper:ym-volume-25136494\tsupports\t1000\t0\t2\t13\tMEASURED\tACTIVE\tR_trunc=0|purpose=provenance_only\tsha256:70203b16a17869489070cb60cfa77e70f78263b5294f28ef7637f24a89eb33ca\n"
 text ov_n_ym             "NODE\tpaper:ym-volume-25136494\tpaper\tExternal Yang-Mills Zenodo Volume 25136494 (Uncapsulated R_trunc=1)\t180\t-240\t1\t13\tMEASURED\tACTIVE\tR_trunc=1|doi:10.5281/zenodo.25136494\tR_trunc=1|UNCAPSULATED_EXTERNAL_ZENODO\n"
 text ov_n_l1_1           "NODE\tlineage:layer1_tex_citations\treceipt\tLayer 1 Machine Lineage: Live LaTeX Citation Scan Over omega-principia/paper\t220\t-180\t2\t13\tMEASURED\tACTIVE\ttex="
 text ov_n_l1_2           "|zenodo="
@@ -212,7 +231,7 @@ note State array g_st (32 ulongs)
 note 0=hdr_total 1=live_cnt 2=ver_cnt 3=unwoven 4=tex_files 5=tex_zen 6=tex_pnum
 note 7=tex_bib 8=tex_cite 9=prin_lean 10=loom_lean 11=om_omsc 12=om_omwn 13=om_om4c
 note 14=eval_rows 15=queue_cnt 16=strand_cnt 17=phys_fnv64 18=olen 19=libpath_len
-note 20=lib_len 21=eval_len 22=reg_len
+note 20=lib_len 21=eval_len 22=reg_len 23=exact_local_volume
 global g_st              ulong 32
 global g_scnt            ulong 8
 
@@ -744,7 +763,7 @@ fn parse_lib_u64 pos ulong lim ulong to ulong
   ret v
 end
 
-fn load_and_parse_library to ulong
+fn read_library_bytes to ulong
   plen = get g_st 19
   fd = fopen g_libpath 0 plen 0 0
   if lt fd long 0
@@ -764,6 +783,14 @@ fn load_and_parse_library to ulong
   end
   c1 = fclose int fd
   put g_st 20 tot
+  ret ERR_OK
+end
+
+fn load_and_parse_library to ulong
+  if ne read_library_bytes ERR_OK
+    ret ERR_IO
+  end
+  tot = get g_st 20
   for s ulong 8 bound 8
     put g_scnt s ulong 0
   end
@@ -824,6 +851,10 @@ fn load_and_parse_library to ulong
 end
 
 note --- Subsystem B: 3-Layer Machine Lineage Scanner ---
+
+fn dent_size pos ulong to ulong
+  ret or ulong get g_dent add pos 16 shl ulong get g_dent add pos 17 8
+end
 
 fn dent_nlen ns ulong lim ulong to ulong
   nl = ulong 0
@@ -934,7 +965,57 @@ fn scan_one_tex_file n ulong to void
   put g_st 8 add get g_st 8 ct
 end
 
+note The public Principia receipt matches every byte, including all ten
+note records. Archive replay has no such file. A different version fails
+note before any output opens, even if its header and root agree.
+fn ym_chunk pos ulong pin view uchar * to bool
+  if ne len pin 168
+    ret false
+  end
+  for i ulong 84
+    c = ulong get g_ym add pos i
+    if ne get pin mul 2 i get t_hex shr c 4
+      ret false
+    end
+    if ne get pin add mul 2 i 1 get t_hex rem c 16
+      ret false
+    end
+  end
+  ret true
+end
+
+fn volume_matches fd int to bool
+  if ne pread fd g_ym 0 673 0 long 672
+    ret false
+  end
+  if not and ym_chunk 0 view ym_pin0 ym_chunk 84 view ym_pin1
+    ret false
+  end
+  if not and ym_chunk 168 view ym_pin2 ym_chunk 252 view ym_pin3
+    ret false
+  end
+  if not and ym_chunk 336 view ym_pin4 ym_chunk 420 view ym_pin5
+    ret false
+  end
+  ret and ym_chunk 504 view ym_pin6 ym_chunk 588 view ym_pin7
+end
+
+fn volume_at plen ulong to ulong
+  fd = fopen g_path 0 plen 0 0
+  if lt fd 0
+    ret ERR_IO
+  end
+  ok = volume_matches int fd
+  c2 = fclose int fd
+  if not ok
+    ret ERR_TAMPER
+  end
+  put g_st 23 ulong 1
+  ret ERR_OK
+end
+
 fn scan_layer1_tex to ulong
+  put g_st 23 ulong 0
   put g_st 4 ulong 0
   put g_st 5 ulong 0
   put g_st 6 ulong 0
@@ -952,12 +1033,19 @@ fn scan_layer1_tex to ulong
     pos = ulong 0
     unr = ulong nr
     while lt pos unr bound 32768
-      rlen = or ulong get g_dent add pos 16 shl ulong get g_dent add pos 17 8
+      rlen = dent_size pos
       if eq rlen 0
         break
       end
       ns = add pos 19
       nl = dent_nlen ns add pos rlen
+      if and eq nl len ym_name dent_ends_with ns nl view ym_name
+        status = volume_at build_join_path view p_prin_paper_dir ns nl
+        if ne status ERR_OK
+          c1 = fclose int dfd
+          ret status
+        end
+      end
       if dent_ends_with ns nl view t_ext_tex
         plen = build_join_path view p_prin_paper_dir ns nl
         flen = read_path_to_tex plen
@@ -973,8 +1061,7 @@ fn scan_layer1_tex to ulong
   ret ERR_OK
 end
 
-fn count_dir_ext dir view uchar * ext view uchar * to ulong
-  dfd = fopen dir 0 len dir 0 0
+fn count_open_dir dfd long ext view uchar * to ulong
   if lt dfd long 0
     ret ulong 0
   end
@@ -987,7 +1074,7 @@ fn count_dir_ext dir view uchar * ext view uchar * to ulong
     pos = ulong 0
     unr = ulong nr
     while lt pos unr bound 32768
-      rlen = or ulong get g_dent add pos 16 shl ulong get g_dent add pos 17 8
+      rlen = dent_size pos
       if eq rlen 0
         break
       end
@@ -1003,9 +1090,15 @@ fn count_dir_ext dir view uchar * ext view uchar * to ulong
   ret cnt
 end
 
+fn count_dir_ext dir view uchar * ext view uchar * to ulong
+  dfd = fopen dir 0 len dir 0 0
+  ret count_open_dir dfd ext
+end
+
 fn scan_layer2_lean to void
   put g_st 9 count_dir_ext view p_prin_proof_dir view t_ext_lean
-  put g_st 10 count_dir_ext view p_loom_proof_dir view t_ext_lean
+  local = count_dir_ext view p_loom_proof_dir view t_ext_lean
+  put g_st 10 add local count_dir_ext view p_loom_bridge_dir view t_ext_lean
 end
 
 fn tex_contains_sym n ulong pat view uchar * to ulong
@@ -1035,7 +1128,7 @@ fn scan_layer3_om_primitives to ulong
     pos = ulong 0
     unr = ulong nr
     while lt pos unr bound 32768
-      rlen = or ulong get g_dent add pos 16 shl ulong get g_dent add pos 17 8
+      rlen = dent_size pos
       if eq rlen 0
         break
       end
@@ -1098,7 +1191,7 @@ fn eval_delta_is_positive off ulong n ulong to bool
   ret false
 end
 
-fn parse_eval_and_queue to ulong
+fn read_eval_bytes to ulong
   fd = fopen p_eval_tsv 0 len p_eval_tsv 0 0
   if lt fd long 0
     ret ERR_IO
@@ -1113,6 +1206,14 @@ fn parse_eval_and_queue to ulong
   end
   c0 = fclose int fd
   put g_st 21 tot
+  ret ERR_OK
+end
+
+fn parse_eval_and_queue to ulong
+  if ne read_eval_bytes ERR_OK
+    ret ERR_IO
+  end
+  tot = get g_st 21
   put g_st 14 ulong 0
   put g_st 15 ulong 0
   row = ulong 0
@@ -1203,7 +1304,7 @@ fn reg_slice_eq off ulong n ulong pat view uchar * to bool
   ret true
 end
 
-fn parse_strands_and_package write_phys ulong to ulong
+fn read_registry_bytes to ulong
   fd = fopen p_reg_tsv 0 len p_reg_tsv 0 0
   if lt fd long 0
     ret ERR_IO
@@ -1218,6 +1319,14 @@ fn parse_strands_and_package write_phys ulong to ulong
   end
   c0 = fclose int fd
   put g_st 22 tot
+  ret ERR_OK
+end
+
+fn parse_strands_and_package write_phys ulong to ulong
+  if ne read_registry_bytes ERR_OK
+    ret ERR_IO
+  end
+  tot = get g_st 22
   put g_st 16 ulong 0
   row = ulong 0
   ls = ulong 0
@@ -1364,7 +1473,11 @@ fn emit_overlay_tsv to ulong
   ostr view ov_n_tool_1
   odec get g_st 1
   ostr view ov_n_tool_2
-  ostr view ov_n_ym
+  if eq get g_st 23 1
+    ostr view ov_n_local
+  else
+    ostr view ov_n_ym
+  end
   ostr view ov_n_l1_1
   odec get g_st 4
   ostr view ov_n_l1_2
@@ -1428,7 +1541,11 @@ fn emit_overlay_tsv to ulong
   end
 
   note Edges
-  ostr view ov_e_ym
+  if eq get g_st 23 1
+    ostr view ov_e_local
+  else
+    ostr view ov_e_ym
+  end
   ostr view ov_e_l1
   ostr view ov_e_l2
   ostr view ov_e_l3
@@ -1540,6 +1657,8 @@ fn do_selftest to int
   ostr view s_selftest_a
   odec get g_st 1
   ostr view s_selftest_b
+  odec sub 1 get g_st 23
+  ostr view s_selftest_tex
   odec get g_st 4
   ostr view s_selftest_c
   odec add get g_st 9 get g_st 10

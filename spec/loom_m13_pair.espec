@@ -1,0 +1,38 @@
+espec_version 1
+namespace LoomPairBounds
+axiom_optin 0
+
+# Integer half-scale upper bounds in nanologits, doubled to avoid division.
+# The penalty is a nonnegative further decrease on the losing side.
+# The error is a one-sided additive allowance, not a numerical error proof.
+theorem math_quote
+  params (penalty:Int) (err:Int)
+  assume h1 : penalty >= 0
+  assume h2 : err <= 100000
+  conclude 4033288 - 5816569 - penalty + err + err < 0
+  proof farkas auto
+end
+
+theorem math_gain
+  params (penalty:Int) (err:Int)
+  assume h1 : penalty >= 0
+  assume h2 : err <= 100000
+  conclude 1275391 - 7650798 - penalty + err + err < 0
+  proof farkas auto
+end
+
+theorem physics_quote
+  params (penalty:Int) (err:Int)
+  assume h1 : penalty >= 0
+  assume h2 : err <= 100000
+  conclude 4033288 - 12949121 - penalty + err + err < 0
+  proof farkas auto
+end
+
+theorem physics_gain
+  params (penalty:Int) (err:Int)
+  assume h1 : penalty >= 0
+  assume h2 : err <= 100000
+  conclude 437873 - 5708282 - penalty + err + err < 0
+  proof farkas auto
+end

@@ -62,64 +62,125 @@ for chk in '"verdict":"CLEAN"' '"call_cycles":0' '"param_over6":0' '"decl_after_
 done
 echo "PASS [3/10]: omega-inspector strict scan CLEAN on src/loom_om4_weave.om"
 
-# 4. Deterministic bit-exact rebuild + --selftest + dynamic N=3 zero-drift check
-mkdir -p build
-timeout --kill-after=10s 120s "$OMC" < src/loom_om4_weave.om > build/loom_om4_weave.tmp
-chmod +x build/loom_om4_weave.tmp
-if [ -f build/loom_om4_weave ]; then
-  cmp -s build/loom_om4_weave build/loom_om4_weave.tmp || {
-    echo "FAIL [4/10]: non-deterministic rebuild of build/loom_om4_weave" >&2
-    rm -f build/loom_om4_weave.tmp
-    exit 1
-  }
-fi
-mv -f build/loom_om4_weave.tmp build/loom_om4_weave
+# 4. Build twice in scratch so the last checkout cannot supply the oracle.
+builder="$TMPD/loom_om4_weave"
+timeout --kill-after=10s 120s "$OMC" <src/loom_om4_weave.om >"$builder"
+timeout --kill-after=10s 120s "$OMC" <src/loom_om4_weave.om >"$builder.again"
+cmp "$builder" "$builder.again"
+chmod 700 "$builder"
 
-ST_OUT="$(timeout --kill-after=10s 60s ./build/loom_om4_weave --selftest)"
+# The legacy scanner has fixed Linux paths. Mount just the required Git
+# blobs read-only in the child's namespace. Never change the shared checkout.
+principia=${PRINCIPIA_REPO:-"$HOME/workspace/omega-principia"}
+archive_library() {
+  local out=$1 revision=$2
+  shift 2
+  mkdir "$out"
+  timeout --kill-after=10s 120s git -C "$principia" archive "$revision" \
+    docs/library.json 'paper/*.tex' 'proofs/*.lean' "$@" |
+    tar -x -C "$out"
+}
+archive_library "$TMPD/old" 049c1a96eb7188500604d7dac7347e8e7f05ce4b
+archive_library "$TMPD/new" 5279e5fbe8d0668412964a0db42d4964be073a1a paper/ym_volume.omp
+volume="$TMPD/new/paper/ym_volume.omp"
+volume_sha=70203b16a17869489070cb60cfa77e70f78263b5294f28ef7637f24a89eb33ca
+check_pin "YM volume" "$volume" "$volume_sha"
+test "$(wc -c <"$volume")" -eq 672
+timeout --kill-after=10s 120s "$INSPECTOR" verify-capsule "$volume" |
+  grep -F '"verdict":"PASS","omh08_x0":"0x7da50fca8faee0d9","root_digest":"0xda3af53bf31c55b1"'
+weave() {
+  local source=$1 run=$2
+  shift 2
+  timeout --kill-after=10s 120s bwrap --die-with-parent --ro-bind / / \
+    --bind "$run" "$run" \
+    --ro-bind "$source" /home/drakestapleton/workspace/omega-principia \
+    --chdir "$run" "$builder" "$@"
+}
+historic=e365a51ce09344969a5c82d7682ef43c4d6a36a6
+mkdir -p "$TMPD/historical" "$TMPD/current"/{receipts,fixtures}
+timeout --kill-after=10s 120s git archive "$historic" src proofs \
+  receipts/M12_PRINCIPIA_STRAND_EVAL.tsv fixtures/m10_strand_registry.tsv |
+  tar -x -C "$TMPD/historical"
+ln -s "$ROOT/src" "$ROOT/proofs" "$TMPD/current/"
+cp receipts/M12_PRINCIPIA_STRAND_EVAL.tsv "$TMPD/current/receipts/"
+cp fixtures/m10_strand_registry.tsv "$TMPD/current/fixtures/"
+weave "$TMPD/old" "$TMPD/historical" --selftest |
+  grep '^M13_SELFTEST_PASS live_papers=592 unwoven=0 ym_rtrunc=1 '
+ST_OUT="$(weave "$TMPD/new" "$TMPD/current" --selftest)"
 echo "$ST_OUT"
 for tok in \
-  '^M13_SELFTEST_PASS ' \
-  'unwoven=0' \
-  'ym_rtrunc=1' \
-  'queue=2' \
-  'om4c01_strands=8' \
-  'neg_indiv_rc=73' \
-  'tamper_rc=61'; do
-  echo "$ST_OUT" | grep -q "$tok" || {
-    echo "FAIL [4/10]: --selftest output missing '$tok': $ST_OUT" >&2
-    exit 1
-  }
+  '^M13_SELFTEST_PASS live_papers=603 unwoven=0 ym_rtrunc=0 ' \
+  'queue=2' 'om4c01_strands=8' 'neg_indiv_rc=73' 'tamper_rc=61'; do
+  grep -q "$tok" <<<"$ST_OUT"
 done
 printf '{"total_papers":3,"papers":[{"id":"paper1_ym","doi":"10.5281/zenodo.1"},{"id":"paper2_prime","doi":"10.5281/zenodo.2"},{"id":"paper3_fhe","doi":"10.5281/zenodo.3"}]}\n' > "$TMPD/dyn3.json"
-./build/loom_om4_weave --library "$TMPD/dyn3.json" | grep -q '^M13_SELFTEST_PASS live_papers=3 unwoven=0 '
-echo "PASS [4/10]: build/loom_om4_weave deterministic rebuild + --selftest + dynamic N=3 check PASS"
+weave "$TMPD/new" "$TMPD/current" --library "$TMPD/dyn3.json" |
+  grep '^M13_SELFTEST_PASS live_papers=3 unwoven=0 '
+echo "PASS [4/10] deterministic builder and 3, 592 and 603 paper inputs"
 
-# 5. Deterministic --build parity + content assertions (queue regressions & YM R_trunc=1)
-PRE_BUILD="$(sha256sum receipts/M13_CRYSTALLIZATION_QUEUE.tsv receipts/m13_om4_weave_overlay.tsv receipts/M13_OM4C01_STRANDS.tsv fixtures/m13_sci_physics.om4c01)"
-./build/loom_om4_weave --build | grep -q '^M13_BUILD_PASS .*unwoven=0 queue=2 om4c01_strands=8 '
-POST_BUILD="$(sha256sum receipts/M13_CRYSTALLIZATION_QUEUE.tsv receipts/m13_om4_weave_overlay.tsv receipts/M13_OM4C01_STRANDS.tsv fixtures/m13_sci_physics.om4c01)"
-if [ "$PRE_BUILD" != "$POST_BUILD" ]; then
-  echo "FAIL [5/10]: --build outputs are not bit-exact deterministic!" >&2
-  exit 1
-fi
+# 5. Keep the original two regressions and the old gap reproducible.
+# The current scanner also needs to resolve the exact new local receipt.
+rebuild() {
+  weave "$1" "$2" --build |
+    grep '^M13_BUILD_PASS .*unwoven=0 queue=2 om4c01_strands=8 '
+  for f in receipts/M13_CRYSTALLIZATION_QUEUE.tsv receipts/M13_OM4C01_STRANDS.tsv fixtures/m13_sci_physics.om4c01; do
+    cmp "$f" "$2/$f"
+  done
+}
+overlay=receipts/m13_om4_weave_overlay.tsv
+rebuild "$TMPD/old" "$TMPD/historical"
+cmp "$overlay" "$TMPD/historical/$overlay"
+rebuild "$TMPD/new" "$TMPD/current"
+cp "$TMPD/current/$overlay" "$TMPD/live.tsv"
+rebuild "$TMPD/new" "$TMPD/current"
+cmp "$TMPD/live.tsv" "$TMPD/current/$overlay"
+grep -F 'lineage:layer2_lean_proofs' "$TMPD/live.tsv" | head -n 1
 grep -q '01_physics_ym.*council7_w025.*+0.026980' receipts/M13_CRYSTALLIZATION_QUEUE.tsv
 grep -q '02_math_nt.*primary_w025.*+0.003199' receipts/M13_CRYSTALLIZATION_QUEUE.tsv
-grep -q 'paper:ym-volume-25136494.*R_trunc=1|UNCAPSULATED_EXTERNAL_ZENODO' receipts/m13_om4_weave_overlay.tsv
-grep -q 'basis=code-proof|' receipts/m13_om4_weave_overlay.tsv
-echo "PASS [5/10]: --build bit-exact parity, crystallization queue regressions, and YM R_trunc=1 verified"
+grep -q 'paper:ym-volume-25136494.*R_trunc=1|UNCAPSULATED_EXTERNAL_ZENODO' "$overlay"
+grep -q 'basis=code-proof|' "$overlay"
+test "$(grep -c "paper:ym-volume-25136494.*R_trunc=0.*sha256:$volume_sha" "$TMPD/live.tsv")" = 2
+if grep -q 'R_trunc=1' "$TMPD/live.tsv"; then exit 1; fi
+
+# A different valid capsule, a changed interior byte, a prefix or an
+# appended byte must each fail before the builder emits a single file.
+cp "$volume" "$TMPD/reference.omp"
+head -c 671 "$volume" >"$TMPD/short.omp"
+{ cat "$volume"; printf '\0'; } >"$TMPD/long.omp"
+cp "$volume" "$TMPD/interior.omp"
+printf '\0' | dd of="$TMPD/interior.omp" bs=1 seek=400 conv=notrunc status=none
+reject_workspace="$TMPD/reject"
+mkdir -p "$reject_workspace"/{receipts,fixtures}
+ln -s "$ROOT/src" "$ROOT/proofs" "$reject_workspace/"
+cp receipts/M12_PRINCIPIA_STRAND_EVAL.tsv "$reject_workspace/receipts/"
+cp fixtures/m10_strand_registry.tsv "$reject_workspace/fixtures/"
+for other in receipts/omega_loom_m11.omp "$TMPD"/{interior,short,long}.omp; do
+  cp "$other" "$volume"
+  rc=0
+  weave "$TMPD/new" "$reject_workspace" --build >"$TMPD/refusal" || rc=$?
+  test "$rc" = 61
+  grep -Fx 'M13_FAIL code=61' "$TMPD/refusal"
+  for output in "$overlay" receipts/M13_CRYSTALLIZATION_QUEUE.tsv receipts/M13_OM4C01_STRANDS.tsv fixtures/m13_sci_physics.om4c01; do
+    test ! -e "$reject_workspace/$output"
+  done
+done
+cp "$TMPD/reference.omp" "$volume"
+check_pin "YM volume" "$volume" "$volume_sha"
+echo "PASS [5/10] archived gap, exact local capsule and four rejected substitutions"
 
 # 6. Cross-repo OM4C01 128-byte binary verification (loom + omega-mv cap_exec) + 1-bit tamper rc=61
 [ "$(wc -c < fixtures/m13_sci_physics.om4c01)" -eq 128 ]
-./build/loom_om4_weave --verify-om4c01 fixtures/m13_sci_physics.om4c01 | grep -q '^OM4C01_VERIFY_OK bytes=128 obs=255 evidence=1 claim=1$'
+timeout --kill-after=10s 60s "$builder" --verify-om4c01 fixtures/m13_sci_physics.om4c01 | grep -q '^OM4C01_VERIFY_OK bytes=128 obs=255 evidence=1 claim=1$'
 cp fixtures/m13_sci_physics.om4c01 "$TMPD/tampered.om4c01"
-node -e 'const fs=require("fs"); const b=fs.readFileSync(process.argv[1]); b[40]^=1; fs.writeFileSync(process.argv[1],b);' "$TMPD/tampered.om4c01"
-set +e; ./build/loom_om4_weave --verify-om4c01 "$TMPD/tampered.om4c01" >/dev/null 2>&1; LTRC=$?; set -e
+# Byte 40 in the pinned packet is W. V differs in its low bit.
+printf 'V' | dd of="$TMPD/tampered.om4c01" bs=1 seek=40 conv=notrunc status=none
+set +e; timeout --kill-after=10s 60s "$builder" --verify-om4c01 "$TMPD/tampered.om4c01" >/dev/null 2>&1; LTRC=$?; set -e
 [ "$LTRC" -eq 61 ]
 if [ -f "$MV_CAP_EXEC_SRC" ]; then
   timeout --kill-after=10s 120s "$OMC" < "$MV_CAP_EXEC_SRC" > "$TMPD/cap_exec"
   chmod +x "$TMPD/cap_exec"
-  "$TMPD/cap_exec" --verify-om4c fixtures/m13_sci_physics.om4c01 | grep -q '^OM4C01_VERIFY_OK bytes=128 obs=255 evidence=1 claim=1$'
-  set +e; "$TMPD/cap_exec" --verify-om4c "$TMPD/tampered.om4c01" >/dev/null 2>&1; MTRC=$?; set -e
+  timeout --kill-after=10s 60s "$TMPD/cap_exec" --verify-om4c fixtures/m13_sci_physics.om4c01 | grep -q '^OM4C01_VERIFY_OK bytes=128 obs=255 evidence=1 claim=1$'
+  set +e; timeout --kill-after=10s 60s "$TMPD/cap_exec" --verify-om4c "$TMPD/tampered.om4c01" >/dev/null 2>&1; MTRC=$?; set -e
   [ "$MTRC" -eq 61 ]
 fi
 echo "PASS [6/10]: OM4C01 128B verified by loom_om4_weave and omega-mv cap_exec (1-bit tamper rc=61)"
@@ -129,7 +190,7 @@ PRE_NEG="$(sha256sum receipts/M13_CRYSTALLIZATION_QUEUE.tsv receipts/m13_om4_wea
 run_neg() {
   local flag="$1" exp_rc="$2" exp_pat="$3"
   set +e
-  OUT="$(timeout --kill-after=10s 60s ./build/loom_om4_weave "$flag" 2>&1)"
+  OUT="$(weave "$TMPD/new" "$TMPD/current" "$flag" 2>&1)"
   RC=$?
   set -e
   if [ "$RC" -ne "$exp_rc" ]; then
@@ -166,8 +227,31 @@ if echo "$LEAN_OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
 fi
 echo "PASS [8/10]: proofs/LoomOm4Weave.lean verified (0 sorry, 0 native_decide, $NEG_CNT neg_ctrl_*, std core axioms)"
 
+# The four affine endpoint inequalities are in Evidentia's integer fragment.
+# The variable-denominator argument and the list policy are Lean-only.
+ev=${EVIDENTIA_BUILD:-"$HOME/workspace/omega-evidentia/build"}
+spec=spec/loom_m13_pair.espec
+check_pin "pair kernel" "$ev/evidentia_kernel" 0e664d3d3f6fd46e84827787ae446e7ca0c2f436aebf121c8f967574a6057cc8
+check_pin "pair frontend" "$ev/evidentia_frontend" dc80fa7a87c4ba9fb20fcedd9f04235959f599854483d174231689a037648701
+timeout --kill-after=10s 120s "$ev/evidentia_frontend" emit "$spec" \
+  "$TMPD/loom_m13_pair.omev" "$TMPD/LoomPairBounds.lean"
+cmp fixtures/loom_m13_pair.omev "$TMPD/loom_m13_pair.omev"
+cmp proofs/bridges/LoomPairBounds.lean "$TMPD/LoomPairBounds.lean"
+timeout --kill-after=10s 120s "$ev/evidentia_kernel" --verify "$TMPD/loom_m13_pair.omev" \
+  --emit-manifest "$TMPD/pair.manifest"
+timeout --kill-after=10s 120s "$ev/evidentia_frontend" verify-dual "$spec" \
+  "$TMPD/loom_m13_pair.omev" "$TMPD/LoomPairBounds.lean" --lean "$(command -v lean)"
+rc=0
+timeout --kill-after=10s 120s "$ev/evidentia_frontend" --neg-flip-ge-gt "$spec" \
+  --lean "$(command -v lean)" || rc=$?
+test "$rc" = 81
+echo "PASS four pair bounds, dual verification and strict inequality control"
+
 # 9. OM4D02 overlay verification + receipt-lint-cli.js 0 errors + 0 em/en dashes
 timeout --kill-after=10s 60s "$OM4D" init2 "$TMPD/m13.om4d2" >/dev/null
+timeout --kill-after=10s 60s "$OM4D" init2 "$TMPD/current.om4d2" >/dev/null
+timeout --kill-after=10s 60s "$OM4D" ingest2 "$TMPD/current.om4d2" "$TMPD/live.tsv" >/dev/null
+timeout --kill-after=10s 60s "$OM4D" verify "$TMPD/current.om4d2" | grep '^VERIFY OK nodes=15 edges=14 hyperedges=0 '
 timeout --kill-after=10s 60s "$OM4D" ingest2 "$TMPD/m13.om4d2" receipts/m13_om4_weave_overlay.tsv >/dev/null
 VER_OUT="$(timeout --kill-after=10s 60s "$OM4D" verify "$TMPD/m13.om4d2")"
 echo "$VER_OUT" | grep -q '^VERIFY OK nodes=15 edges=14 hyperedges=0 ' || {
@@ -175,6 +259,7 @@ echo "$VER_OUT" | grep -q '^VERIFY OK nodes=15 edges=14 hyperedges=0 ' || {
   exit 1
 }
 timeout --kill-after=10s 120s node "$LINTER" all receipts/M13_OM4_WEAVE_RECEIPT.md
+timeout --kill-after=10s 120s node "$LINTER" all receipts/M13_QUEUE_REPLAY.md
 if grep -rnP '[\x{2013}\x{2014}]' src/loom_om4_weave.om proofs/LoomOm4Weave.lean receipts/M13_CRYSTALLIZATION_QUEUE.tsv receipts/m13_om4_weave_overlay.tsv receipts/M13_OM4C01_STRANDS.tsv receipts/M13_OM4_WEAVE_RECEIPT.md tests/test_m13_om4_weave.sh; then
   echo "FAIL [9/10]: em/en dash found in M13 artifacts!" >&2
   exit 1
@@ -189,4 +274,8 @@ else
   echo "SKIP [10/10]: SHA256SUMS.txt check skipped (--skip-sums)"
 fi
 
-echo "OMEGA_LOOM_M13_GATE_PASS live_dynamic=OK om4c01=128B_parity lean=17/17 neg_ctrls=71/73/61/76 om4d=15N_14E"
+# The frozen overlay remains reproducible. Only the independent replays
+# below can establish a local resolution. --skip-sums never bypasses them.
+bash tests/test_weight_bridges.sh
+bash tests/test_m13_queue.sh
+echo "OMEGA_LOOM_M13_GATE_PASS historical_overlay=15N_14E om4c01=128B_parity lean_links=14 pair_links=7 local_replays=2 selection_losses=0 transfer=REJECTED promotion=NONE"

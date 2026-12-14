@@ -1,0 +1,7 @@
+DIRECT QueuePair.math_pair <- LoomPairBounds.math_quote
+DIRECT QueuePair.math_pair <- LoomPairBounds.math_gain
+DIRECT QueuePair.math_pair <- QueuePair.separated
+DIRECT QueuePair.physics_pair <- LoomPairBounds.physics_quote
+DIRECT QueuePair.physics_pair <- LoomPairBounds.physics_gain
+DIRECT QueuePair.physics_pair <- QueuePair.separated
+DIRECT QueuePair.incompatible <- QueuePolicy.no_swaps
