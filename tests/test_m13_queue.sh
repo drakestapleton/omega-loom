@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Orchestration only. All numerical work and receipt parsing use seeded OM-2.
 # No arguments audits the published transfer transcripts and reruns the
 # local selection windows. --suffix regenerates all transfer measurements.

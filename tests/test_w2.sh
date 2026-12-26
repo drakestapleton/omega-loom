@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Milestone W2 Gate: OM-3 4-Channel Witness v1.3, 8-Bit ObserverMask, Cell Gauge Separation, OMWN01 Parity
 set -euo pipefail
 

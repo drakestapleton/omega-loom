@@ -22,7 +22,7 @@ LINTER="${LINTER:-/home/drakestapleton/workspace/omega-harness/cli/dist/receipt-
 echo "=== omega-loom Milestone M0 Verification Gate ==="
 
 # 1. Verify canonical license & zero forbidden compute languages (.c/.h/.py)
-EXP_LIC="c4cdd93ac70fe25b664c71dff5380032ad3d6b0b4474c43ad4d0edf7c7881fb2"
+EXP_LIC="610fb442aefb71c9272d5b4b2cf484107e033c31d0c9fb7607cb2ec59e97f6cb"
 GOT_LIC="$(sha256sum LICENSE | awk '{print $1}')"
 if [ "$GOT_LIC" != "$EXP_LIC" ]; then
   echo "FAIL: LICENSE sha256 mismatch ($GOT_LIC != $EXP_LIC)" >&2

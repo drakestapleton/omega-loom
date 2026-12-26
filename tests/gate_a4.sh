@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Milestone A4 Verification Gate: Multidimensional Composition Landscapes (OMLS01 + OMAR01 op=7 ALLOY)
 # Pure POSIX sh ONLY (zero Python, zero C, zero Node, zero Lean).
 set -eu

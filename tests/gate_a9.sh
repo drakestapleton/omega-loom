@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Milestone A9 Part 2 Verification Gate: Live Neural .sp2 Blind Autonomous Discovery
 # Pure POSIX sh ONLY (zero Python, zero C, zero Node, zero Lean).
 set -eu

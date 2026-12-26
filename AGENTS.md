@@ -1,7 +1,7 @@
 # AGENTS.md: omega-loom Engineering & Safety Contract
 
 Repository: `/home/drakestapleton/workspace/omega-loom`
-License: `Apache-2.0 WITH LLVM-exception` (see `LICENSE` and `NOTICE`)
+License: `MIT` (see `LICENSE` and `NOTICE`)
 Scope: Milestones M0-M13 + W1 + Omega Artisan (A3..A5, A9) (CPU-first Pure Seeded OM-2)
 
 ## 1. Non-Negotiable Engineering Floor

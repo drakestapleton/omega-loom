@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+note SPDX-License-Identifier: MIT
 fn read_stream to void
   n = ulong 0
   while lt n 788528 bound 788529

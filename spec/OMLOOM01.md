@@ -3,7 +3,7 @@
 Version: 1
 Status: Normative (Milestone M0)
 Owner: `omega-loom` (`Pure Seeded OM-2`)
-License: `Apache-2.0 WITH LLVM-exception`
+License: `MIT`
 
 ## 1. Purpose
 

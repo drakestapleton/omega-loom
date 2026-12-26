@@ -92,7 +92,7 @@ bash tests/test_m12_principia_weave.sh
 ```text
 omega-loom/
   AGENTS.md           # Engineering, safety, and Pure-OM-2 discipline
-  LICENSE             # Apache-2.0 WITH LLVM-exception
+  LICENSE             # MIT License
   NOTICE              # Copyright and reserved trademark notice
   PIN                 # Pinned compiler, verifier, and sibling repo hashes
   README.md           # Project overview and milestone status
@@ -107,4 +107,4 @@ omega-loom/
 
 ## Licensing
 
-Licensed under `Apache-2.0 WITH LLVM-exception`. See `LICENSE` and `NOTICE` for full terms and reserved marks.
+Licensed under the MIT License. See `LICENSE` and `NOTICE` for full terms and reserved marks.

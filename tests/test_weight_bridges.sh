@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Build exact Git blobs without touching either dependency's working tree.
 set -euo pipefail
 umask 077

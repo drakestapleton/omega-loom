@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Milestone M13 Gate: Dynamic Zero-Drift Principia Weave + 3-Layer Lineage + Crystallization Queue + OM4C01
 set -euo pipefail
 

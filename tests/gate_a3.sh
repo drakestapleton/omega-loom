@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Milestone A3 Verification Gate: Neural Weaving on Real OLLMSP02 (.sp2) Specialists
 # Pure POSIX sh ONLY (zero Python, zero C, zero Node, zero Lean).
 set -eu

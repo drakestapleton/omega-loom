@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Milestone M12 Gate: Principia Total Weave (593/593 Live Zenodo Papers)
 set -euo pipefail
 

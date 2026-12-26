@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # Milestone A5 Verification Gate: Constrained Forging & Localized Repair (FORGE op=5 + DARN op=11)
 # Pure POSIX sh ONLY (zero Python, zero C, zero Node, zero Lean).
 set -eu
