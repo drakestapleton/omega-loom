@@ -19,7 +19,7 @@ Beyond the foundational `M0..M13` and `W1` milestones, `omega-loom` ships the li
 
 | Ecosystem Partner | Canonical Location | Integration Seam |
 |---|---|---|
-| `omega-mv` | `~/omega-mv` (`https://interplane.io/drakestapleton/omega-mv`) | Pinned `seed/out/omc`, `artisan_breaker` (`A8`), symbolic Artisan `A0..A2`, `A6..A10` (`gate_all_a0_a10.sh`) |
+| `omega-mv` | `~/omega-mv` (`https://github.com/drakestapleton/omega-mv`) | Pinned `seed/out/omc`, `artisan_breaker` (`A8`), symbolic Artisan `A0..A2`, `A6..A10` (`gate_all_a0_a10.sh`) |
 | `omega-mind4d` | `~/workspace/omega-mind4d` (live `:18140`) | `OM4D02` graph observatory and interactive Artisan Composition Surface (`/api/artisan/surface`) |
 | `omega-verdant` (Omega Studio) | Bare canonical repo `~/git/omega-verdant.git` | `OM4D02` / `OMLS01` Studio bridge consumer |
 | `cortex` | `~/workspace/cortex` (live `:18080`) | `CXLOG001` `artisan` and `science-atlas` memory spaces |
